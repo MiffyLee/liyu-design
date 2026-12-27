@@ -1,11 +1,384 @@
 {
- "source": "Gemini 交付 12月28日（liyu_art_v2_update，56 張裡只有熊貓是新畫的）",
+ "source": "Gemini 交付 12月28日（liyu_art_v2_update，56 張）",
  "items": [
+  {
+   "img": "deliveries/2026-12-28/apple.png",
+   "label": "apple",
+   "type": "mis",
+   "match": "idea_hug",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/apple_count.png",
+   "label": "apple_count",
+   "type": "mis",
+   "match": "cat",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/ball.png",
+   "label": "ball",
+   "type": "mis",
+   "match": "lbl_animal",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/banana.png",
+   "label": "banana",
+   "type": "mis",
+   "match": "idea_breath",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/bear.png",
+   "label": "bear",
+   "type": "mis",
+   "match": "apple_count",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/car.png",
+   "label": "car",
+   "type": "mis",
+   "match": "idea_water",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/cat.png",
+   "label": "cat",
+   "type": "mis",
+   "match": "horse_alt",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/cat_alt.png",
+   "label": "cat_alt",
+   "type": "mis",
+   "match": "panda",
+   "dup": true
+  },
+  {
+   "img": "",
+   "label": "chick",
+   "type": "blank"
+  },
+  {
+   "img": "",
+   "label": "cow",
+   "type": "blank"
+  },
+  {
+   "img": "deliveries/2026-12-28/cow_alt.png",
+   "label": "cow_alt",
+   "type": "mis",
+   "match": "duck",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/dog.png",
+   "label": "dog",
+   "type": "mis",
+   "match": "cow",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/dog_alt.png",
+   "label": "dog_alt",
+   "type": "mis",
+   "match": "hippo",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/duck.png",
+   "label": "duck",
+   "type": "mis",
+   "match": "sheep",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/elephant.png",
+   "label": "elephant",
+   "type": "mis",
+   "match": "pig",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/emo_angry.png",
+   "label": "emo_angry",
+   "type": "mis",
+   "match": "toycar",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/emo_happy.png",
+   "label": "emo_happy",
+   "type": "mis",
+   "match": "lbl_clothes",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/emo_sad.png",
+   "label": "emo_sad",
+   "type": "mis",
+   "match": "toyball",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/emo_scared.png",
+   "label": "emo_scared",
+   "type": "mis",
+   "match": "toybox",
+   "dup": true
+  },
+  {
+   "img": "",
+   "label": "fox",
+   "type": "blank"
+  },
+  {
+   "img": "deliveries/2026-12-28/frog.png",
+   "label": "frog",
+   "type": "mis",
+   "match": "rabbit_alt",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/giraffe.png",
+   "label": "giraffe",
+   "type": "same",
+   "match": "giraffe",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/goat.png",
+   "label": "goat",
+   "type": "same",
+   "match": "goat",
+   "dup": true
+  },
+  {
+   "img": "",
+   "label": "hen",
+   "type": "blank"
+  },
+  {
+   "img": "deliveries/2026-12-28/hen_alt.png",
+   "label": "hen_alt",
+   "type": "mis",
+   "match": "elephant",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/hippo.png",
+   "label": "hippo",
+   "type": "mis",
+   "match": "star",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/horse.png",
+   "label": "horse",
+   "type": "same",
+   "match": "horse",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/horse_alt.png",
+   "label": "horse_alt",
+   "type": "mis",
+   "match": "bear",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/idea_breath.png",
+   "label": "idea_breath",
+   "type": "mis",
+   "match": "banana",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/idea_clap.png",
+   "label": "idea_clap",
+   "type": "same",
+   "match": "idea_clap",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/idea_hug.png",
+   "label": "idea_hug",
+   "type": "mis",
+   "match": "apple",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/idea_water.png",
+   "label": "idea_water",
+   "type": "mis",
+   "match": "car",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/kangaroo.png",
+   "label": "kangaroo",
+   "type": "same",
+   "match": "kangaroo",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/lbl_animal.png",
+   "label": "lbl_animal",
+   "type": "mis",
+   "match": "ball",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/lbl_clothes.png",
+   "label": "lbl_clothes",
+   "type": "mis",
+   "match": "emo_happy",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/lbl_food.png",
+   "label": "lbl_food",
+   "type": "mis",
+   "match": "teddy",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/lion.png",
+   "label": "lion",
+   "type": "mis",
+   "match": "chick",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/monkey.png",
+   "label": "monkey",
+   "type": "same",
+   "match": "monkey",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/monkey_alt.png",
+   "label": "monkey_alt",
+   "type": "mis",
+   "match": "lion",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/mouse.png",
+   "label": "mouse",
+   "type": "mis",
+   "match": "cat_alt",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/mouse_alt.png",
+   "label": "mouse_alt",
+   "type": "mis",
+   "match": "hen",
+   "dup": true
+  },
   {
    "img": "deliveries/2026-12-28/panda.png",
    "label": "panda",
    "type": "same",
    "match": "panda"
+  },
+  {
+   "img": "",
+   "label": "pig",
+   "type": "blank"
+  },
+  {
+   "img": "deliveries/2026-12-28/pig_alt.png",
+   "label": "pig_alt",
+   "type": "mis",
+   "match": "dog",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/rabbit.png",
+   "label": "rabbit",
+   "type": "mis",
+   "match": "dog_alt",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/rabbit_alt.png",
+   "label": "rabbit_alt",
+   "type": "mis",
+   "match": "fox",
+   "dup": true
+  },
+  {
+   "img": "",
+   "label": "sheep",
+   "type": "blank"
+  },
+  {
+   "img": "deliveries/2026-12-28/star.png",
+   "label": "star",
+   "type": "mis",
+   "match": "rabbit",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/teddy.png",
+   "label": "teddy",
+   "type": "mis",
+   "match": "lbl_food",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/tiger.png",
+   "label": "tiger",
+   "type": "same",
+   "match": "tiger",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/tiger_alt.png",
+   "label": "tiger_alt",
+   "type": "mis",
+   "match": "mouse_alt",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/toyball.png",
+   "label": "toyball",
+   "type": "mis",
+   "match": "emo_sad",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/toybox.png",
+   "label": "toybox",
+   "type": "mis",
+   "match": "emo_scared",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/toycar.png",
+   "label": "toycar",
+   "type": "mis",
+   "match": "emo_angry",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/turkey.png",
+   "label": "turkey",
+   "type": "same",
+   "match": "turkey",
+   "dup": true
+  },
+  {
+   "img": "deliveries/2026-12-28/zebra.png",
+   "label": "zebra",
+   "type": "same",
+   "match": "zebra",
+   "dup": true
   }
  ]
 }

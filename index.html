@@ -472,47 +472,53 @@ function setImp(on){impOn=on;$('assetView').style.display=on?'none':'';$('impVie
   if(on){$('crumb').textContent='全部 / 新圖匯入';$('title').innerHTML='新圖匯入<small>'+impCount()+' 張</small>';renderImp();}else renderList();}
 $('bImp').onclick=()=>setImp(!impOn);
 ['bAdd','bRedo','bDel'].forEach(id=>$(id).addEventListener('click',()=>{if(impOn)setImp(false);},true));
+function icDef(i){const x=IMP.items[i],m=byFile(x.match||'');return {act:'',target:m?m.file:'',name:m?m.name:x.label,cat:m?m.cat:'其他'};}
+function icGet(i){return IC[i]||(IC[i]=icDef(i));}
 function renderImp(){
   const v=$('impView'),its=IMP.items;
   if(!its.length){v.innerHTML='<div class="ib"><div>目前沒有待匯入的新圖。<div class="src">把 Gemini 畫好的圖或壓縮檔交給 Claude，Claude 比對後會放到這裡。</div></div><button class="btn" id="impBack">← 回素材清單</button></div>';$('impBack').onclick=()=>setImp(false);return;}
   const cnt=t=>its.filter(x=>x.type===t).length,chosen=its.filter((x,i)=>x.type!=='blank'&&IC[i]&&IC[i].act).length;
-  let h=`<div class="ib"><div><div class="src">來源：${esc(IMP.source)}</div><b style="font-weight:600">新圖 ${impCount()} 張，已選 ${chosen} 張</b></div><div class="imf">`+
+  let h=`<div class="ib"><div><div class="src">來源：${esc(IMP.source)}</div><b style="font-weight:600">新圖 ${impCount()} 張，已標記 ${chosen} 張</b></div><div class="imf">`+
    [['all','全部',its.length],['same','同名',cnt('same')],['mis','錯位',cnt('mis')],['new','新圖',cnt('new')],['blank','空白',cnt('blank')]].filter(x=>x[0]==='all'||x[2]).map(x=>`<button class="btn sm${impF===x[0]?' act':''}" data-if="${x[0]}">${x[1]} ${x[2]}</button>`).join('')+
    `<button class="btn sm" id="impBack">← 回素材清單</button></div></div>`;
-  its.forEach((x,i)=>{if(impF!=='all'&&x.type!==impF)return;const c=IC[i]||{},m=byFile(x.match||''),g=byFile(x.guess||'');
-    const nw=`<div class="pv nw"><div class="im">${x.type==='blank'?'':`<img src="${esc(x.img)}" alt="新圖 ${esc(x.label)}" loading="lazy">`}</div>新圖</div>`;
+  its.forEach((x,i)=>{if(impF!=='all'&&x.type!==impF)return;
+    if(x.type==='blank'){h+=`<div class="ic blank"><div class="pv nw"><div class="im"></div>新圖</div><div class="mn"><div class="hd"><span class="ty ty-blank">空白</span><span class="mono">${esc(x.label)}</span> 沒有畫出內容，自動略過</div></div></div>`;return;}
+    const c=icGet(i),m=byFile(c.target||'');
     const ob=(act,t)=>`<button class="btn sm${c.act===act?' act':''}" data-i="${i}" data-a="${act}">${c.act===act?'✓ ':''}${t}</button>`;
-    h+=`<div class="ic${x.type==='blank'?' blank':''}">`;
-    if(x.type==='same'&&m)h+=`<div class="pv"><div class="im"><img src="art/${esc(m.file)}.png" alt="舊圖 ${esc(m.name)}" loading="lazy"></div>舊圖</div><span class="ar">→</span>`;
-    h+=nw+'<div class="mn">';
-    if(x.type==='same')h+=`<div class="hd"><span class="ty ty-same">同名</span><b style="font-weight:600">${esc(m?m.name:x.label)}</b> <span class="mono">${esc(x.match)}</span></div><div class="op">${ob('replace','取代舊圖')}${ob('both','兩張都留（輪流出題）')}${ob('no','不要')}</div>`;
-    else if(x.type==='mis')h+=`<div class="hd"><span class="ty ty-mis">錯位</span>檔名寫 <span class="mono">${esc(x.label)}</span>，內容看起來是「${esc(g?g.name:x.guessName||'？')}」</div><div class="op">${ob('swap','取代現有素材')}${c.act==='swap'?`<select class="sel" data-i="${i}" data-k="target" aria-label="要取代哪一張">${fileOpts(c.target)}</select>`:''}${ob('add','新增成新素材')}${ob('no','不要')}</div>`;
-    else if(x.type==='new')h+=`<div class="hd"><span class="ty ty-new">新圖</span>總表裡沒有同名或相似的圖 <span class="mono">${esc(x.label)}</span></div><div class="op">${ob('add','新增')}${ob('no','不要')}</div>`;
-    else h+=`<div class="hd"><span class="ty ty-blank">空白</span><span class="mono">${esc(x.label)}</span> 沒有畫出內容，自動略過</div>`;
-    if(c.act==='add')h+=`<div class="op" style="margin-top:6px"><input class="inp" style="width:140px;height:28px" data-i="${i}" data-k="name" placeholder="名稱（必填）" value="${esc(c.name||'')}" aria-label="名稱" aria-describedby="ie${i}"><select class="sel" data-i="${i}" data-k="cat" aria-label="分類">${catOpts(c.cat||'')}</select></div>`;
-    h+=`<div class="imerr" id="ie${i}" aria-live="polite"></div></div></div>`;});
-  h+=`<div class="imft"><button class="btn" id="impNone">全部不要</button><button class="btn pri" id="impOk">⧉ 確認並複製結果</button></div>`;
+    const why=x.type==='same'?'檔名和舊圖相同':x.type==='mis'?`檔名寫 <span class="mono">${esc(x.label)}</span>，內容看起來是「${esc((byFile(x.match)||{}).name||'？')}」`:`總表裡沒有對應的圖，檔名 <span class="mono">${esc(x.label)}</span>`;
+    h+=`<div class="ic"><div class="pv"><div class="im">${m?`<img src="art/${esc(m.file)}.png" alt="舊圖 ${esc(m.name)}" loading="lazy">`:'<span class="mono">無</span>'}</div>舊圖</div><span class="ar">→</span>`+
+      `<div class="pv nw"><div class="im"><img src="${esc(x.img)}" alt="新圖 ${esc(x.label)}" loading="lazy"></div>新圖</div><div class="mn">`+
+      `<div class="hd"><span class="ty ty-${x.type}">${ILAB[x.type]}</span>${why}${x.dup?' <span class="ty ty-blank">跟舊圖一模一樣</span>':''}</div>`+
+      `<div class="op">${m?ob('old','保留舊圖'):''}${ob('new',m?'選擇新圖':'選擇新圖（新增）')}${m?ob('both','兩者都留'):''}</div>`+
+      `<div class="op" style="margin-top:6px"><select class="sel" data-i="${i}" data-k="target" aria-label="對應哪張舊圖"><option value="">對應舊圖：無（當新素材）</option>${A.map(a=>`<option value="${esc(a.file)}"${a.file===c.target?' selected':''}>對應：${esc(a.name)}　${esc(a.file)}</option>`).join('')}</select>`+
+      `<input class="inp" style="width:150px" data-i="${i}" data-k="name" placeholder="名稱（必填）" value="${esc(c.name||'')}" aria-label="名稱" aria-describedby="ie${i}">`+
+      `<select class="sel" data-i="${i}" data-k="cat" aria-label="分類">${catOpts(c.cat||'')}</select></div>`+
+      `<div class="imerr" id="ie${i}" aria-live="polite"></div></div></div>`;});
+  h+=`<div class="imft"><button class="btn" id="impAllOld">全部保留舊圖</button><button class="btn pri" id="impOk">⧉ 確認並複製結果</button></div>`;
   v.innerHTML=h;
   $('impBack').onclick=()=>setImp(false);
   v.querySelectorAll('[data-if]').forEach(b=>b.onclick=()=>{impF=b.dataset.if;renderImp();});
-  v.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const i=b.dataset.i,a=b.dataset.a,o=IC[i]||{};
-    if(o.act===a){delete IC[i];}else{o.act=a;if(a==='swap'&&!o.target)o.target=its[i].guess||'';if(a==='add'&&!o.cat)o.cat=CATS[0].name;IC[i]=o;}icSave();renderImp();});
-  v.querySelectorAll('[data-k]').forEach(e=>e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{const o=IC[e.dataset.i]||(IC[e.dataset.i]={});o[e.dataset.k]=e.value;icSave();const er=$('ie'+e.dataset.i);if(er)er.textContent='';}));
-  $('impNone').onclick=()=>{its.forEach((x,i)=>{if(x.type!=='blank')IC[i]={act:'no'};});icSave();renderImp();};
+  v.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const c=icGet(b.dataset.i);c.act=c.act===b.dataset.a?'':b.dataset.a;icSave();renderImp();});
+  v.querySelectorAll('[data-k]').forEach(e=>e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{const i=e.dataset.i,c=icGet(i);c[e.dataset.k]=e.value;
+    if(e.dataset.k==='target'){const a=byFile(e.value);if(a){c.name=a.name;c.cat=a.cat;}else if(c.act!=='new')c.act='';}
+    icSave();const er=$('ie'+i);if(er)er.textContent='';if(e.tagName==='SELECT')renderImp();}));
+  $('impAllOld').onclick=()=>{its.forEach((x,i)=>{if(x.type!=='blank'){const c=icGet(i);if(c.target)c.act='old';}});icSave();renderImp();};
   $('impOk').onclick=impResult;
 }
 function impResult(){
   const its=IMP.items;let bad=false;
-  its.forEach((x,i)=>{const c=IC[i],er=$('ie'+i);if(!er||x.type==='blank')return;
-    let m='';if(!c||!c.act)m='請選一個選項';else if(c.act==='swap'&&!c.target)m='請選要取代哪一張';else if(c.act==='add'&&!(c.name||'').trim())m='請輸入名稱';
-    er.textContent=m;if(m)bad=true;});
-  if(bad){toast('還有沒選完的圖，請看紅字');return;}
-  const T={replace:'取代舊圖',both:'兩張都留（輪流出題）',no:'不要',swap:'取代現有素材',add:'新增成新素材'};
+  its.forEach((x,i)=>{if(x.type==='blank')return;const c=icGet(i),er=$('ie'+i);
+    let m='';if(!c.act)m='請選一個標記';else if(c.act!=='old'&&!(c.name||'').trim())m='請輸入名稱';
+    if(er)er.textContent=m;if(m)bad=true;});
+  if(bad){toast('還有沒標記完的圖，請看紅字（可用上方篩選找）');return;}
+  const T={old:'保留舊圖',new:'選擇新圖',both:'兩者都留'};
   let t=`【新圖匯入結果】來源：${IMP.source}\n`;let n=1;
-  its.forEach((x,i)=>{if(x.type==='blank')return;const c=IC[i];let d=T[c.act];
-    if(c.act==='replace'||c.act==='both')d+=` → ${x.match}`;if(c.act==='swap'){const a=byFile(c.target);d+=` → ${c.target}（${a?a.name:''}）`;}if(c.act==='add')d+=` → 名稱：${c.name.trim()}｜分類：${c.cat}`;
-    t+=`${n++}. ${x.img}（${ILAB[x.type]}）：${d}\n`;});
-  t+='\n請 Claude 照上面的選擇換進遊戲、更新總表並推上 GitHub。';
+  its.forEach((x,i)=>{if(x.type==='blank')return;const c=icGet(i),a=byFile(c.target||'');
+    let d=(c.act==='new'&&!a)?'選擇新圖（新增素材）':T[c.act];
+    if(a)d+=`｜對應舊圖：${a.file}（${a.name}）`;
+    if(c.act!=='old')d+=`｜名稱：${c.name.trim()}｜分類：${c.cat}`;
+    t+=`${n++}. ${x.img}：${d}\n`;});
+  t+='\n請 Claude 照上面的標記換進遊戲、更新總表並推上 GitHub。';
   navigator.clipboard.writeText(t).then(()=>toast('已複製結果，貼給 Claude'),()=>{prompt('請手動複製',t);});
 }
 fetch('imports.json',{cache:'no-store'}).then(r=>r.ok?r.json():{source:'',items:[]}).then(j=>{IMP=j;icLoad();const n=impCount();$('impN').textContent=n||'';$('impN').style.display=n?'':'none';}).catch(()=>{$('impN').style.display='none';});
