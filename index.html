@@ -60,8 +60,8 @@ button{font:inherit;cursor:pointer}
 
 <!-- ===== 素材清單 ===== -->
 <style>
-.alay{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;gap:12px;align-items:start}
-@media (max-width:1180px){.alay{grid-template-columns:200px minmax(0,1fr)}.pend{grid-column:1/-1}}
+.alay{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:start}
+@media (max-width:1180px){.alay{grid-template-columns:minmax(0,1fr)}.pend{grid-column:1/-1}}
 @media (max-width:760px){.alay{grid-template-columns:1fr}}
 .tree{padding:10px 8px}
 .tree .inp{width:100%;height:30px;font-size:13px;margin-bottom:8px}
@@ -127,7 +127,6 @@ button{font:inherit;cursor:pointer}
 </style>
 <section class="page on" id="p-assets">
 <div class="alay">
- <div class="box tree"><input class="inp" id="treeQ" placeholder="找分類" aria-label="找分類"><div id="tree"></div></div>
  <div class="box">
   <div class="bh">
    <div><div class="crumb" id="crumb">全部</div><div class="ti" id="title">全部素材<small></small></div></div>
@@ -258,7 +257,7 @@ const usesGame=(a,g)=>g==='未使用'?(!a.uses.length||a.uses.some(u=>u.includes
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));if(b.dataset.p==='prompt')renderPrompts();}));
 
 /* 分類樹 */
-function renderTree(){
+function renderTree(){if(!$('tree'))return;
   const cnt=(c,s)=>A.filter(a=>a.cat===c&&(!s||a.sub===s)).length;
   let h=`<button class="tn${!cat?' on':''}" data-c="" data-s=""><span style="font-size:14px;color:inherit"><i class="ar"></i>全部</span><span>${A.length}</span></button>`;
   CATS.filter(c=>!treeQ||c.name.includes(treeQ)||c.children.some(x=>x.includes(treeQ))).forEach(c=>{
@@ -270,7 +269,7 @@ function renderTree(){
   $('tree').querySelectorAll('.tn').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sub=b.dataset.s;page=1;renderTree();renderList();});
   if($('fCat').options.length)$('fCat').value=cat?cat+'|'+sub:'';
 }
-$('treeQ').addEventListener('input',e=>{treeQ=e.target.value.trim();renderTree();});
+
 
 /* 清單 */
 function filtered(){return A.filter(a=>(!cat||a.cat===cat)&&(!sub||a.sub===sub)&&(!fs||a.style===fs)&&(!fu||usesGame(a,fu))&&(!q||a.name.includes(q)||a.file.toLowerCase().includes(q.toLowerCase())));}
