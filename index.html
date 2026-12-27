@@ -4,170 +4,234 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>鯉魚的遊戲時間・設計素材總表</title>
-<meta name="claude:search" content="兒童平板學習遊戲的設計素材管理頁。列出遊戲裡所有插畫素材，可依類別與畫風篩選，標記新增、重畫、刪除並寫備註；另有設計規範頁（顏色、圓角、陰影、字級、可播放的特效動畫），以及自動產生給設計 AI 與工程 AI 的指令並一鍵複製。米白底、森林綠按鈕、圓角卡片的繪本風介面。">
+<meta name="claude:search" content="兒童平板學習遊戲的設計素材管理頁，Ant Design 風格、摩卡色主色。左側分類樹、右側素材卡片或列表，可搜尋、依畫風與使用遊戲篩選、分頁；右上角功能區可新增、重畫、刪除並寫備註。另有設計規範頁（顏色、圓角、字級、可播放的特效動畫）與自動產生給設計 AI 和工程 AI 的指令頁。">
 <style>
-:root{--bg:#F6F2EB;--card:#FFFFFF;--basket:#FBF7EE;--pri:#19614F;--pri-d:#114739;--pri-soft:#E4F0E9;--ochre:#D99B26;--terra:#C87A53;--ink:#2B2A26;--muted:#7A766C;--line:#E4DED2;--warm:#D5C3A5;--shadow:#E5D9CA;--ok:#3BA55C;--hint:#F2B705;--danger:#A14A2F;--brown:#5C4332;}
+:root{--pri:#A47864;--pri-h:#B98D79;--pri-d:#8A5E4B;--pri-bg:#F4ECE6;--pri-bg2:#FBF6F2;--pri-bd:#E7D5C8;--bg:#F5F0EB;--card:#fff;--line:#F0E8E1;--bd:#D9CFC7;--t1:rgba(0,0,0,.88);--t2:rgba(0,0,0,.65);--t3:rgba(0,0,0,.45);--t4:rgba(0,0,0,.25);--err:#C2463B;--err-bd:#E8B4AE;--err-bg:#FFF2F0;--warn:#AD6800;--warn-bg:#FFFBE6;--warn-bd:#FFE58F;--r:6px;--r2:8px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;}
+body{margin:0;background:var(--bg);color:var(--t1);font:14px/1.5715 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#FBF6EE;border-bottom:2px solid var(--warm);position:sticky;top:0;z-index:20}
-header h1{margin:0;font-size:20px;color:var(--pri)}
-header .meta{font-size:13px;color:var(--muted)}
-.wrap{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:calc(100vh - 58px)}
-nav{padding:14px 10px;border-right:1.5px solid var(--line);display:flex;flex-direction:column;gap:8px}
-nav button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:12px;color:var(--brown);font-size:15px}
-nav button.on{background:var(--pri);color:#fff}
-@media (max-width:760px){.wrap{grid-template-columns:1fr}nav{flex-direction:row;border-right:0;border-bottom:1.5px solid var(--line);overflow-x:auto}nav button{flex:none}}
-.tab{display:none;padding:16px 18px}.tab.on{display:block}
-.btn{border:2px solid var(--pri);background:#fff;color:var(--pri);border-radius:999px;padding:7px 16px;font-size:14px;min-height:40px}
-.btn.pri{background:var(--pri);color:#fff;box-shadow:0 3px 0 var(--pri-d)}
-.btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pri-d)}
-.btn.on{background:var(--pri-soft)}
-.btn.del{border-color:var(--danger);color:var(--danger)}
-.btn.del.on{background:#FBE9E3}
-.btn.sm{padding:3px 12px;min-height:30px;font-size:12px;border-width:1.5px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
+.hdr{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:20}
+.hdr h1{margin:0;font-size:16px;font-weight:600;color:#6B4A3A}
+.hdr span{font-size:13px;color:var(--t3)}
+.shell{display:grid;grid-template-columns:140px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.nav{background:#fff;border-right:1px solid var(--line);padding:8px 6px}
+.nav button{display:block;width:100%;text-align:left;border:0;background:none;height:40px;padding:0 14px;border-radius:var(--r2);color:var(--t1);margin-bottom:4px;font-size:14px}
+.nav button:hover{background:rgba(0,0,0,.04)}
+.nav button.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+@media (max-width:760px){.shell{grid-template-columns:1fr}.nav{display:flex;gap:4px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.nav button{width:auto;flex:none;margin:0}}
+.page{display:none;padding:16px}.page.on{display:block}
+.btn{height:32px;padding:0 15px;border-radius:var(--r);border:1px solid var(--bd);background:#fff;color:var(--t1);display:inline-flex;align-items:center;gap:6px;font-size:14px;transition:all .2s}
+.btn:hover{border-color:var(--pri-h);color:var(--pri)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 2px 0 rgba(164,120,100,.15)}
+.btn.pri:hover{background:var(--pri-h);border-color:var(--pri-h);color:#fff}
+.btn.dng{color:var(--err);border-color:var(--err-bd)}
+.btn.dng:hover{color:#fff;background:var(--err);border-color:var(--err)}
+.btn.act{border-color:var(--pri);color:var(--pri-d);background:var(--pri-bg2)}
+.btn.dng.act{background:var(--err-bg);color:var(--err);border-color:var(--err)}
+.btn.sm{height:24px;padding:0 9px;font-size:12px;border-radius:4px}
+.btn:focus-visible,.sel:focus-visible,.inp:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r2)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bh .crumb{font-size:12px;color:var(--t3)}
+.bh .ti{font-size:16px;font-weight:600}
+.bh .ti small{font-size:13px;font-weight:400;color:var(--t3);margin-left:6px}
+.bh .ds{font-size:12px;color:var(--t3)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.inp,.sel{height:32px;border:1px solid var(--bd);border-radius:var(--r);padding:0 11px;font-size:14px;background:#fff;color:var(--t1);font-family:inherit}
+.inp:hover,.sel:hover{border-color:var(--pri-h)}
+.inp:focus,.sel:focus{border-color:var(--pri);box-shadow:0 0 0 2px rgba(164,120,100,.15);outline:0}
+.inp::placeholder{color:var(--t4)}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 7px;border-radius:4px;border:1px solid}
+.t-redo{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-bd)}
+.t-del{color:var(--err);background:var(--err-bg);border-color:#FFCCC7}
+.t-new{color:var(--pri-d);background:var(--pri-bg2);border-color:var(--pri-bd)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.d-pen{background:#5B8C3A}.d-flat{background:#3A6E99}.d-wat{background:#8A5E9B}
 </style>
-<header><h1>鯉魚的遊戲時間・設計素材總表</h1><span class="meta" id="meta">讀取中…</span></header>
-<div class="wrap">
-<nav id="nav"><button class="on" data-t="assets">素材清單</button><button data-t="spec">設計規範</button><button data-t="prompt">指令</button></nav>
+<header class="hdr"><h1>鯉魚的遊戲時間・設計素材總表</h1><span id="meta">讀取中…</span></header>
+<div class="shell">
+<nav class="nav" id="nav"><button class="on" data-p="assets">素材清單</button><button data-p="spec">設計規範</button><button data-p="prompt">指令</button></nav>
 <main>
 
-<!-- 素材清單 -->
+<!-- ===== 素材清單 ===== -->
 <style>
-.lay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
-@media (max-width:1000px){.lay{grid-template-columns:1fr}}
-.tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1.5px solid var(--warm);background:#fff;color:var(--brown);border-radius:999px;padding:3px 12px;font-size:13px;min-height:32px}
-.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.search{border:1.5px solid var(--warm);border-radius:999px;padding:6px 14px;font-size:16px;background:#fff;min-width:180px}
-.mode{display:none;background:var(--pri-soft);color:var(--pri);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:14px}
-.mode.del{background:#FBE9E3;color:var(--danger)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.ac{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:4px;position:relative;text-align:left;box-shadow:0 4px 0 var(--shadow)}
-.ac .th{aspect-ratio:1;border-radius:12px;background:#F3EDE3;display:grid;place-items:center;overflow:hidden}
-.ac .th img{width:86%;height:86%;object-fit:contain}
-.ac .nm{font-weight:700;font-size:14px}
-.ac .fn{font:11px/1.3 ui-monospace,Menlo,monospace;color:var(--muted)}
-.ac .us{font-size:11px;color:var(--muted);line-height:1.35}
-.tags{display:flex;gap:4px;flex-wrap:wrap}
-.tag{font-size:11px;border-radius:6px;padding:0 6px}
-.t-pen{background:#EAF0D8;color:#3B6D11}.t-flat{background:#E1ECF5;color:#0C447C}.t-wat{background:#F3E6F5;color:#6A3C7A}
-.t-redo{background:#FDF1D8;color:#8A5D0B}.t-del{background:#FBE3D6;color:var(--danger)}.t-new{background:var(--pri-soft);color:var(--pri)}
-.ac.redo{border-color:var(--ochre);background:#FEF9EC}
-.ac.del{border:2px dashed var(--danger);opacity:.8}
-.ac.newc{border:2px dashed var(--pri);background:#F4FAF6}
-.ck{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:6px;border:2px solid var(--warm);background:#fff;display:none;place-items:center;font-size:13px;color:#fff}
-.sel-on .ck{display:grid}
-.ac.redo .ck{background:var(--ochre);border-color:var(--ochre)}
-.ac.del .ck{background:var(--danger);border-color:var(--danger)}
-.side h3{margin:0 0 6px;font-size:16px;color:var(--pri)}
-.gp{font-size:13px;font-weight:700;color:var(--brown);margin:10px 0 4px}
-.pi{border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;margin-bottom:6px;background:#fff}
-.pi .h{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
-.pi .h b{font-weight:700}
-.pi .x{border:0;background:none;color:var(--muted);font-size:16px;min-width:32px;min-height:32px}
-.pi textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:16px;resize:vertical;min-height:34px;margin-top:4px;font-family:inherit}
-.pi .u{font-size:11px;color:var(--danger)}
-.empty{font-size:13px;color:var(--muted)}
+.alay{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;gap:12px;align-items:start}
+@media (max-width:1180px){.alay{grid-template-columns:200px minmax(0,1fr)}.pend{grid-column:1/-1}}
+@media (max-width:760px){.alay{grid-template-columns:1fr}}
+.tree{padding:10px 8px}
+.tree .inp{width:100%;height:30px;font-size:13px;margin-bottom:8px}
+.tn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;text-align:left;padding:4px 8px;border-radius:4px;font-size:14px;line-height:22px;color:var(--t1)}
+.tn:hover{background:rgba(0,0,0,.04)}
+.tn.on{background:var(--pri-bg);color:#6B4A3A;font-weight:600}
+.tn span{font-size:12px;color:var(--t3);font-weight:400}
+.tn.l2{padding-left:26px}
+.tn .ar{display:inline-block;width:14px;color:var(--t3);font-size:10px}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#FCFAF8;border-bottom:1px solid var(--line)}
+.fbar .lb{font-size:12px;color:var(--t3)}
+.fbar .inp{width:200px}
+.vt{display:inline-flex;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-left:auto}
+.vt button{border:0;background:#fff;height:30px;padding:0 11px;font-size:13px;color:var(--t2)}
+.vt button.on{background:var(--pri-bg);color:var(--pri-d)}
+.mode{display:none;margin:10px 16px 0;background:var(--pri-bg2);border:1px solid var(--pri-bd);border-radius:var(--r2);padding:7px 12px;font-size:13px;color:#6B4A3A;justify-content:space-between;align-items:center;gap:8px}
+.mode.del{background:var(--err-bg);border-color:#FFCCC7;color:var(--err)}
+.mode button{border:0;background:none;color:inherit;text-decoration:underline;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px 16px}
+.cd{border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:#fff;text-align:left;padding:0;position:relative;transition:box-shadow .2s,border-color .2s}
+.cd:hover{box-shadow:0 1px 2px -2px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.12)}
+.cd .im{aspect-ratio:1.2;background:#FAF6F2;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.cd .im img{width:78%;height:86%;object-fit:contain}
+.cd .bd{padding:7px 10px}
+.cd .t{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.cd .f{font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--t3)}
+.cd .tg{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.cd.redo{border:2px solid var(--pri)}
+.cd.del{border:2px dashed var(--err);opacity:.8}
+.cd.newc{border:2px dashed var(--pri);background:var(--pri-bg2)}
+.cd .ck{position:absolute;top:8px;left:8px;width:18px;height:18px;border-radius:4px;border:1px solid var(--bd);background:#fff;display:none;place-items:center;font-size:12px;color:#fff}
+.sel-on .cd .ck{display:grid}
+.cd.redo .ck{background:var(--pri);border-color:var(--pri)}
+.cd.del .ck{background:var(--err);border-color:var(--err)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{background:#FAFAFA;text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.rw{cursor:pointer}.tbl tr.rw:hover td{background:#FCFAF8}
+.tbl tr.redo td{background:var(--pri-bg2)}.tbl tr.del td{background:var(--err-bg)}
+.tbl img{width:44px;height:44px;object-fit:contain;background:#FAF6F2;border-radius:4px}
+.tbl .f{font:12px ui-monospace,Menlo,monospace;color:var(--t3)}
+.listwrap{padding:12px 16px;overflow-x:auto}
+.pg{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:0 16px 14px;flex-wrap:wrap}
+.pg button{min-width:32px;height:32px;border:1px solid var(--bd);border-radius:var(--r);background:#fff}
+.pg button.on{border-color:var(--pri);color:var(--pri-d);font-weight:600}
+.pg button:disabled{color:var(--t4);cursor:not-allowed}
+.pg span{color:var(--t3);font-size:13px}
+.empty{padding:40px;text-align:center;color:var(--t3)}
+.pend .bh{padding:10px 14px}
+.pend .body{padding:8px 12px 12px}
+.gp{font-size:12px;color:var(--t3);margin:8px 0 4px}
+.pi{border:1px solid var(--line);border-radius:var(--r2);padding:7px 9px;margin-bottom:8px}
+.pi .h{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pi .h b{font-weight:600}
+.pi .x{border:0;background:none;color:var(--t3);width:28px;height:28px;border-radius:4px}
+.pi .x:hover{background:rgba(0,0,0,.06)}
+.pi .s{font-size:12px;color:var(--t3)}
+.pi .u{font-size:12px;color:var(--err)}
+.pi textarea{width:100%;margin-top:6px;border:1px solid var(--bd);border-radius:var(--r);padding:4px 8px;font:16px/1.4 inherit;resize:vertical;min-height:32px;font-family:inherit}
+.pi textarea:focus{border-color:var(--pri);outline:0;box-shadow:0 0 0 2px rgba(164,120,100,.15)}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--t3);padding:0 16px 8px;align-items:center}
+.lg span{display:inline-flex;align-items:center;gap:5px}
 </style>
-<section class="tab on" id="t-assets">
-<div class="lay">
-<div>
-<div class="tools">
- <div class="chips" id="catChips"></div>
- <div class="acts"><button class="btn pri" id="bAdd">＋ 新增</button><button class="btn" id="bRedo">重畫</button><button class="btn del" id="bDel">刪除</button></div>
-</div>
-<div class="tools"><div class="chips" id="styleChips"></div><input class="search" id="q" type="search" placeholder="搜尋名稱或檔名，例如 狗、bus" aria-label="搜尋素材"></div>
-<div class="mode" id="modeBar"></div>
-<div class="grid" id="grid"></div>
-</div>
-<aside class="side card" id="side"><h3 id="pendTitle">待處理 0 項</h3><div id="pend"></div><button class="btn pri" id="bGen" style="width:100%;margin-top:10px">產生指令（Gemini＋Claude）</button></aside>
+<section class="page on" id="p-assets">
+<div class="alay">
+ <div class="box tree"><input class="inp" id="treeQ" placeholder="找分類" aria-label="找分類"><div id="tree"></div></div>
+ <div class="box">
+  <div class="bh">
+   <div><div class="crumb" id="crumb">全部</div><div class="ti" id="title">全部素材<small></small></div></div>
+   <div class="acts"><button class="btn pri" id="bAdd">＋ 新增</button><button class="btn" id="bRedo">✎ 重畫</button><button class="btn dng" id="bDel">🗑 刪除</button></div>
+  </div>
+  <div class="fbar">
+   <span class="lb">篩選</span>
+   <input class="inp" id="q" type="search" placeholder="快速查找名稱或檔名" aria-label="快速查找">
+   <select class="sel" id="fStyle" aria-label="畫風"><option value="">畫風：全部</option><option>色鉛筆</option><option>平塗</option><option>水彩</option></select>
+   <select class="sel" id="fUse" aria-label="用在哪個遊戲"></select>
+   <div class="vt"><button class="on" data-v="card">▦ 卡片</button><button data-v="list">☰ 列表</button></div>
+  </div>
+  <div class="mode" id="modeBar"><span id="modeText"></span><button id="modeEnd">結束選取</button></div>
+  <div id="list"></div>
+  <div class="lg"><span><i class="dot d-pen"></i>色鉛筆</span><span><i class="dot d-flat"></i>平塗</span><span><i class="dot d-wat"></i>水彩</span></div>
+  <div class="pg" id="pg"></div>
+ </div>
+ <div class="box pend"><div class="bh"><div class="ti" id="pendTitle">待處理 0 項</div><button class="btn pri" id="bGen">產生指令</button></div><div class="body" id="pend"></div></div>
 </div>
 </section>
 
-<!-- 設計規範 -->
+<!-- ===== 設計規範 ===== -->
 <style>
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.sh h3{margin:0;font-size:16px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;padding:12px 16px}
+.sc{border:1px solid var(--line);border-radius:var(--r2)}
+.sc .h{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.sc .b{padding:10px 12px}
 .sw{display:flex;flex-wrap:wrap;gap:10px}
-.swc{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--brown);text-align:center;width:70px}
-.swc span{width:44px;height:44px;border-radius:12px;border:1px solid var(--warm);display:block}
-.swc code{font-size:10px;color:var(--muted)}
-.kv{font-size:14px;line-height:1.8}
-.kv code{font-size:12px;color:var(--muted)}
-.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.fxc{border:1.5px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px}
-.fxc.add{border-style:dashed}
-.fxc .bx{width:72px;height:72px;border-radius:18px;border:3px solid var(--warm);background:#fff;display:grid;place-items:center;position:relative;box-shadow:0 5px 0 var(--shadow)}
-.fxc .bx img{width:78%;height:78%;object-fit:contain}
-.fxc small{color:var(--muted);font-size:11px}
-@keyframes okPop{0%{transform:scale(1)}35%{transform:scale(1.12) rotate(-2deg)}65%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+.swc{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--t2);text-align:center;width:64px}
+.swc span{width:36px;height:36px;border-radius:var(--r);border:1px solid #E6DCD3;display:block}
+.swc code{font-size:10px;color:var(--t3)}
+.kv{font-size:13px;line-height:1.9;color:var(--t2)}.kv b{color:var(--t1);font-weight:600}.kv code{font-size:12px;color:var(--t3)}
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.fxc{border:1px solid var(--line);border-radius:var(--r2);padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px}
+.fxc .bx{width:64px;height:64px;border-radius:16px;border:3px solid #E6DCD3;background:#FAF6F2;display:grid;place-items:center;position:relative;box-shadow:0 5px 0 #E5D9CA}
+.fxc .bx img{width:76%;height:76%;object-fit:contain}
+.ft{color:var(--pri-d);background:var(--pri-bg2);border-color:var(--pri-bd)}.fa{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-bd)}
+@keyframes okPop{0%{transform:scale(1)}35%{transform:scale(1.12) rotate(-2deg)}65%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}
 @keyframes wrongWig{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(8px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 @keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,.7)}50%{box-shadow:0 0 0 14px rgba(242,183,5,0)}}
 @keyframes dance{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateY(-4px)}75%{transform:rotate(10deg) translateY(-4px)}}
-@keyframes press{0%{transform:translateY(0)}40%{transform:translateY(5px);box-shadow:0 0 0 var(--shadow)}100%{transform:translateY(0)}}
+@keyframes press{0%{transform:translateY(0)}40%{transform:translateY(5px);box-shadow:0 0 0 #E5D9CA}100%{transform:translateY(0)}}
 @keyframes flip{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
 @keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1)}}
-.spark{position:absolute;color:var(--hint);font-size:16px;animation:burst .8s ease-out forwards;pointer-events:none}
+.spark{position:absolute;color:#F2B705;font-size:15px;animation:burst .8s ease-out forwards;pointer-events:none}
 </style>
-<section class="tab" id="t-spec">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px"><p style="margin:0;color:var(--muted);font-size:14px">數值都是遊戲現在實際使用的設定（來自遊戲的 design-tokens.css）。「可加」的特效目前遊戲沒有，要勾選才會做。</p><button class="btn pri" id="copyAllSpec">複製全部規範</button></div>
-<div class="sgrid" id="specGrid"></div>
+<section class="page" id="p-spec">
+<div class="box">
+ <div class="bh"><div><div class="ti">設計規範</div><div class="ds">鯉魚遊戲現在實際使用的設定（來自遊戲的 design-tokens.css）；「可加」的特效目前遊戲沒有</div></div><div class="acts"><button class="btn pri" id="copyAllSpec">⧉ 複製全部規範</button></div></div>
+ <div class="sgrid" id="specGrid"></div>
+</div>
 </section>
 
-<!-- 指令 -->
+<!-- ===== 指令 ===== -->
 <style>
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
-.ptext{white-space:pre-wrap;font:13px/1.65 ui-monospace,Menlo,"Noto Sans TC",monospace;background:#FBF7EE;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;max-height:420px;overflow:auto}
-.paste{width:100%;min-height:120px;border:1.5px solid var(--warm);border-radius:12px;padding:8px 10px;font:13px/1.5 ui-monospace,Menlo,monospace}
-.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
-.cmpc{border:1.5px solid var(--line);border-radius:14px;padding:8px;background:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;padding:12px 16px}
+.pre{white-space:pre-wrap;font:12.5px/1.7 ui-monospace,Menlo,"Noto Sans TC",monospace;background:#FAF6F2;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;max-height:440px;overflow:auto;color:var(--t2)}
+.paste{width:100%;min-height:110px;border:1px dashed var(--bd);border-radius:var(--r);padding:8px 10px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.paste:focus{border-color:var(--pri);outline:0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.cmpc{border:1px solid var(--line);border-radius:var(--r2);padding:8px}
 .cmpc .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.cmpc .two div{aspect-ratio:1;background:#F3EDE3;border-radius:10px;display:grid;place-items:center;overflow:hidden;position:relative}
-.cmpc .two div>*{max-width:88%;max-height:88%}
-.cmpc .two div span{position:absolute;top:4px;left:6px;font-size:10px;color:var(--muted)}
-.cmpc .two svg{width:88%;height:88%}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:8px 18px;border-radius:999px;font-size:14px;display:none;z-index:50}
+.cmpc .two div{aspect-ratio:1;background:#FAF6F2;border-radius:var(--r);display:grid;place-items:center;overflow:hidden;position:relative}
+.cmpc .two img{width:86%;height:86%;object-fit:contain}
+.cmpc .two span{position:absolute;top:3px;left:6px;font-size:11px;color:var(--t3)}
+.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);border-radius:var(--r2);padding:9px 16px;font-size:14px;display:none;z-index:60}
+.toast::before{content:"✓ ";color:#52C41A}
 </style>
-<section class="tab" id="t-prompt">
-<div class="pgrid">
-<div class="card"><div class="sh"><h3>① 給 Gemini（設計師）</h3><button class="btn sm" data-copy="pGem">複製</button></div><div class="ptext" id="pGem"></div></div>
-<div class="card"><div class="sh"><h3>② 給 Claude（工程師）</h3><button class="btn sm" data-copy="pCla">複製</button></div><div class="ptext" id="pCla"></div></div>
+<section class="page" id="p-prompt">
+<div class="box">
+ <div class="bh"><div><div class="ti">指令</div><div class="ds" id="promptDs">依素材清單的待處理項目自動產生</div></div><div class="acts"><button class="btn" id="clearPend">清空待處理</button></div></div>
+ <div class="pgrid">
+  <div class="sc"><div class="h">① 給 Gemini（設計師）<button class="btn pri sm" data-copy="pGem">⧉ 複製</button></div><div class="b"><div class="pre" id="pGem"></div></div></div>
+  <div class="sc"><div class="h">② 給 Claude（工程師）<button class="btn pri sm" data-copy="pCla">⧉ 複製</button></div><div class="b"><div class="pre" id="pCla"></div></div></div>
+  <div class="sc" style="grid-column:1/-1"><div class="h">③ 貼上 Gemini 交回的 HTML<button class="btn sm" id="clearPaste">清空</button></div><div class="b"><textarea class="paste" id="paste" placeholder="把 Gemini 交回的整份 HTML 貼在這裡。每張圖要是 &lt;svg id=&quot;檔名&quot;&gt;…&lt;/svg&gt;，貼上後新舊圖會並排顯示" aria-label="貼上 Gemini 交回的 HTML"></textarea><div class="cmp" id="cmp"></div></div></div>
+ </div>
 </div>
-<div class="card" style="margin-top:14px"><div class="sh"><h3>③ 貼上 Gemini 交回的 HTML，跟舊圖並排比對</h3><button class="btn sm" id="clearPaste">清空</button></div>
-<textarea class="paste" id="paste" placeholder="把 Gemini 交回的整份 HTML 貼在這裡。每張圖要是 &lt;svg id=&quot;檔名&quot;&gt;…&lt;/svg&gt;" aria-label="貼上 Gemini 交回的 HTML"></textarea>
-<div class="cmp" id="cmp"></div></div>
 </section>
 </main></div>
 
-<!-- 新增視窗 -->
+<!-- ===== 對話框 ===== -->
 <style>
-dialog{border:0;border-radius:20px;padding:0;max-width:420px;width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.2)}
-dialog::backdrop{background:rgba(43,42,38,.35)}
-.dlg{padding:16px 18px}
-.dlg h3{margin:0 0 12px;color:var(--pri);font-size:17px}
-.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
-.fld label{font-size:13px;color:var(--brown)}
-.fld input,.fld select,.fld textarea{border:1.5px solid var(--warm);border-radius:10px;padding:8px 10px;font-size:16px;font-family:inherit;background:#fff}
-.err{color:var(--danger);font-size:13px;min-height:18px}
-.big img{width:100%;max-height:60vh;object-fit:contain;background:#F3EDE3;border-radius:14px}
+dialog{border:0;border-radius:var(--r2);padding:0;width:420px;max-width:92vw;box-shadow:0 6px 16px rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 8px;font-size:16px;font-weight:600}
+.mh button{border:0;background:none;color:var(--t3);width:28px;height:28px;border-radius:4px;font-size:16px}
+.mb{padding:8px 20px}
+.fl{margin-bottom:14px}
+.fl label{display:block;margin-bottom:6px}
+.fl label i{color:var(--err);font-style:normal;margin-right:4px}
+.fl .inp,.fl .sel,.fl textarea{width:100%;font-size:16px}
+.fl textarea{border:1px solid var(--bd);border-radius:var(--r);padding:6px 11px;font-family:inherit;min-height:72px;resize:vertical}
+.fl textarea:focus{border-color:var(--pri);outline:0;box-shadow:0 0 0 2px rgba(164,120,100,.15)}
+.err{color:var(--err);font-size:13px;min-height:20px;margin-top:4px}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:10px 20px 16px}
+.vimg{width:100%;max-height:56vh;object-fit:contain;background:#FAF6F2;border-radius:var(--r2)}
 </style>
-<dialog id="dAdd"><form class="dlg" id="fAdd" method="dialog"><h3>新增素材</h3>
-<div class="fld"><label for="aName">名稱（必填，用中文寫就好）</label><input id="aName" placeholder="例如：刷牙的小孩"></div>
-<div class="fld"><label for="aCat">類別</label><select id="aCat"></select></div>
-<div class="fld"><label for="aNote">備註（選填）</label><textarea id="aNote" rows="3" placeholder="例如：拿藍色牙刷、表情開心，要跟「牙刷」那張看得出不同"></textarea></div>
-<div class="err" id="aErr"></div>
-<div style="display:flex;gap:8px"><button class="btn pri" id="aOk" type="button" style="flex:1">加入待處理</button><button class="btn" id="aCancel" type="button" style="flex:1">取消</button></div></form></dialog>
-<dialog id="dView"><div class="dlg big"><h3 id="vTitle"></h3><img id="vImg" alt=""><p id="vInfo" style="font-size:14px;color:var(--brown)"></p><button class="btn" id="vClose" type="button" style="width:100%">關閉</button></div></dialog>
+<dialog id="dAdd"><div class="mh">新增素材<button id="aX" aria-label="關閉">✕</button></div><div class="mb">
+<div class="fl"><label for="aName"><i>*</i>名稱</label><input class="inp" id="aName" placeholder="用中文寫，例如：刷牙的小孩"><div class="err" id="aErr"></div></div>
+<div class="fl"><label for="aCat">類別</label><select class="sel" id="aCat"></select></div>
+<div class="fl" id="aSubWrap" style="display:none"><label for="aSub">子類別</label><select class="sel" id="aSub"></select></div>
+<div class="fl"><label for="aNote">備註</label><textarea id="aNote" placeholder="選填，例如：拿藍色牙刷、表情開心，要跟「牙刷」那張看得出不同"></textarea></div>
+</div><div class="mf"><button class="btn" id="aCancel">取消</button><button class="btn pri" id="aOk">加入待處理</button></div></dialog>
+<dialog id="dView" style="width:520px"><div class="mh"><span id="vTitle"></span><button id="vX" aria-label="關閉">✕</button></div><div class="mb"><img class="vimg" id="vImg" alt=""><p class="kv" id="vInfo"></p></div><div class="mf"><button class="btn" id="vClose">關閉</button></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -175,138 +239,185 @@ dialog::backdrop{background:rgba(43,42,38,.35)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='liyu-design-pending-v1';
-const CATS=['動物','交通工具','食物','衣物用品','表情與心情','玩具與收納','顏色變化','首頁圖示','介面圖示','其他'];
-const STYLES=[['all','全部畫風'],['色鉛筆','色鉛筆風'],['平塗','平塗風'],['水彩','水彩風']];
+/* 分類：先一層；要加子類別時在 children 放子類別名稱，素材的 sub 欄位對應 */
+const CATS=[{name:'動物',children:[]},{name:'交通工具',children:[]},{name:'食物',children:[]},{name:'衣物用品',children:[]},{name:'表情與心情',children:[]},{name:'玩具與收納',children:[]},{name:'顏色變化',children:[]},{name:'首頁圖示',children:[]},{name:'介面圖示',children:[]},{name:'其他',children:[]}];
+const GAMES=['配對','找找看','分類','猜猜剪影','表情','收玩具','數數','跳舞木頭人','我要','首頁','遊戲畫面','完成頁','未使用'];
 const GAME={name:'鯉魚的遊戲時間',url:'https://claude.ai/artifact/75GyQTyy8PGiwWNueGbCm7',repo:'MiffyLee/liyu-design'};
-let A=[],cat='全部',sty='all',q='',mode=null;
+const PER=50;
+let A=[],cat='',sub='',q='',fs='',fu='',view='card',page=1,mode=null,treeQ='';
 let P={add:[],redo:{},del:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.add)P=s;}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}};
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1600);};
 const byFile=f=>A.find(a=>a.file===f);
+const dotCls=s=>s==='色鉛筆'?'d-pen':s==='水彩'?'d-wat':'d-flat';
+const usesGame=(a,g)=>g==='未使用'?(!a.uses.length||a.uses.some(u=>u.includes('未使用'))):a.uses.some(u=>u.includes(g));
 
-/* 分頁 */
-document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));if(b.dataset.t==='prompt')renderPrompts();}));
+/* 頁籤 */
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));if(b.dataset.p==='prompt')renderPrompts();}));
 
-/* 素材清單 */
-function chips(){
-  const cc=['全部',...CATS].map(c=>{const n=c==='全部'?A.length:A.filter(a=>a.cat===c).length;return `<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)} ${n}</button>`;}).join('');
-  $('catChips').innerHTML=cc;$('catChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;chips();grid();});
-  $('styleChips').innerHTML=STYLES.map(([k,l])=>`<button class="chip${k===sty?' on':''}" data-s="${k}">${l}</button>`).join('');
-  $('styleChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sty=b.dataset.s;chips();grid();});
+/* 分類樹 */
+function renderTree(){
+  const cnt=(c,s)=>A.filter(a=>a.cat===c&&(!s||a.sub===s)).length;
+  let h=`<button class="tn${!cat?' on':''}" data-c="" data-s=""><span style="font-size:14px;color:inherit"><i class="ar"></i>全部</span><span>${A.length}</span></button>`;
+  CATS.filter(c=>!treeQ||c.name.includes(treeQ)||c.children.some(x=>x.includes(treeQ))).forEach(c=>{
+    const open=cat===c.name&&c.children.length;
+    h+=`<button class="tn${cat===c.name&&!sub?' on':''}" data-c="${esc(c.name)}" data-s=""><span style="font-size:14px;color:inherit"><i class="ar">${c.children.length?(open?'▾':'▸'):''}</i>${esc(c.name)}</span><span>${cnt(c.name)}</span></button>`;
+    if(open)c.children.forEach(s=>h+=`<button class="tn l2${sub===s?' on':''}" data-c="${esc(c.name)}" data-s="${esc(s)}">${esc(s)}<span>${cnt(c.name,s)}</span></button>`);
+  });
+  $('tree').innerHTML=h;
+  $('tree').querySelectorAll('.tn').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sub=b.dataset.s;page=1;renderTree();renderList();});
 }
-function grid(){
-  const g=$('grid');g.classList.toggle('sel-on',!!mode);
-  const list=A.filter(a=>(cat==='全部'||a.cat===cat)&&(sty==='all'||a.style===sty)&&(!q||a.name.includes(q)||a.file.toLowerCase().includes(q.toLowerCase())));
-  const news=P.add.filter(n=>(cat==='全部'||n.cat===cat)&&sty==='all'&&(!q||n.name.includes(q)));
-  g.innerHTML=news.map((n,i)=>`<div class="ac newc"><div class="th" style="color:var(--pri);font-size:13px">待 Gemini 畫</div><div class="nm">${esc(n.name)}</div><div class="fn">${esc(n.file)}（新增）</div><div class="tags"><span class="tag t-new">新增</span></div></div>`).join('')+
-  list.map(a=>{const r=P.redo[a.file]!==undefined,d=P.del[a.file]!==undefined;const st=a.style==='色鉛筆'?'t-pen':a.style==='水彩'?'t-wat':'t-flat';
-    return `<button class="ac${r?' redo':''}${d?' del':''}" data-f="${esc(a.file)}"><span class="ck">${r||d?(d?'✕':'✓'):''}</span><div class="th"><img loading="lazy" src="art/${esc(a.file)}.png" alt=""></div><div class="nm">${esc(a.name)}</div><div class="fn">${esc(a.file)}.png</div><div class="tags"><span class="tag ${st}">${esc(a.style)}</span>${r?'<span class="tag t-redo">要重畫</span>':''}${d?'<span class="tag t-del">待刪除</span>':''}</div><div class="us">用在：${esc(a.uses.join('、')||'—')}</div></button>`;}).join('');
-  g.querySelectorAll('.ac[data-f]').forEach(b=>b.onclick=()=>cardTap(b.dataset.f));
-  $('meta').textContent=`素材 ${A.length} 張 · 顯示 ${list.length+news.length} 張`;
+$('treeQ').addEventListener('input',e=>{treeQ=e.target.value.trim();renderTree();});
+
+/* 清單 */
+function filtered(){return A.filter(a=>(!cat||a.cat===cat)&&(!sub||a.sub===sub)&&(!fs||a.style===fs)&&(!fu||usesGame(a,fu))&&(!q||a.name.includes(q)||a.file.toLowerCase().includes(q.toLowerCase())));}
+function renderList(){
+  const list=filtered(),news=P.add.filter(n=>(!cat||n.cat===cat)&&(!sub||n.sub===sub)&&!fs&&!fu&&(!q||n.name.includes(q)));
+  const total=list.length+news.length,pages=Math.max(1,Math.ceil(total/PER));if(page>pages)page=pages;
+  const all=[...news.map(n=>({n})),...list.map(a=>({a}))].slice((page-1)*PER,page*PER);
+  $('crumb').textContent=['全部',cat,sub].filter(Boolean).join(' / ');
+  $('title').innerHTML=`${esc(sub||cat||'全部素材')}<small>${total} 張</small>`;
+  $('meta').textContent=`素材 ${A.length} 張`;
+  const box=$('list');
+  if(!total){box.innerHTML='<div class="empty">沒有符合的素材，換個篩選條件試試。</div>';$('pg').innerHTML='';return;}
+  if(view==='card'){
+    box.innerHTML=`<div class="grid${mode?' sel-on':''}">`+all.map(({a,n})=>{
+      if(n)return `<div class="cd newc"><div class="im" style="color:var(--pri-d);font-size:13px">待 Gemini 畫</div><div class="bd"><div class="t">${esc(n.name)}</div><div class="f">${esc(n.file)}</div><div class="tg"><span class="tag t-new">新增</span></div></div></div>`;
+      const r=a.file in P.redo,d=a.file in P.del;
+      return `<button class="cd${r?' redo':''}${d?' del':''}" data-f="${esc(a.file)}"><span class="ck">${d?'✕':r?'✓':''}</span><div class="im"><img loading="lazy" src="art/${esc(a.file)}.png" alt=""></div><div class="bd"><div class="t"><i class="dot ${dotCls(a.style)}" title="${esc(a.style)}"></i>${esc(a.name)}</div><div class="f">${esc(a.file)}</div>${r||d?`<div class="tg">${r?'<span class="tag t-redo">要重畫</span>':''}${d?'<span class="tag t-del">待刪除</span>':''}</div>`:''}</div></button>`;
+    }).join('')+'</div>';
+  }else{
+    box.innerHTML=`<div class="listwrap"><table class="tbl"><thead><tr><th style="width:60px">圖</th><th>名稱</th><th>檔名</th><th>畫風</th><th>用在</th><th>狀態</th></tr></thead><tbody>`+all.map(({a,n})=>{
+      if(n)return `<tr><td>—</td><td>${esc(n.name)}</td><td class="f">${esc(n.file)}</td><td>—</td><td>—</td><td><span class="tag t-new">新增</span></td></tr>`;
+      const r=a.file in P.redo,d=a.file in P.del;
+      return `<tr class="rw${r?' redo':''}${d?' del':''}" data-f="${esc(a.file)}"><td><img loading="lazy" src="art/${esc(a.file)}.png" alt=""></td><td><b>${esc(a.name)}</b></td><td class="f">${esc(a.file)}.png</td><td><i class="dot ${dotCls(a.style)}"></i> ${esc(a.style)}</td><td style="color:var(--t2);font-size:13px">${esc(a.uses.join('、')||'—')}</td><td>${r?'<span class="tag t-redo">要重畫</span>':''}${d?'<span class="tag t-del">待刪除</span>':''}</td></tr>`;
+    }).join('')+'</tbody></table></div>';
+  }
+  box.querySelectorAll('[data-f]').forEach(el=>el.onclick=()=>tapItem(el.dataset.f));
+  let pg=`<span>共 ${total} 張</span><button ${page<=1?'disabled':''} data-g="${page-1}" aria-label="上一頁">‹</button>`;
+  for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-page)<=2)pg+=`<button class="${i===page?'on':''}" data-g="${i}">${i}</button>`;else if(Math.abs(i-page)===3)pg+='<span>…</span>';
+  pg+=`<button ${page>=pages?'disabled':''} data-g="${page+1}" aria-label="下一頁">›</button><span>每頁 ${PER} 張</span>`;
+  $('pg').innerHTML=pg;$('pg').querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{page=+b.dataset.g;renderList();window.scrollTo({top:0});});
 }
-function cardTap(f){
-  if(mode==='redo'){if(P.del[f]!==undefined)delete P.del[f];if(P.redo[f]!==undefined)delete P.redo[f];else P.redo[f]='';}
-  else if(mode==='del'){if(P.redo[f]!==undefined)delete P.redo[f];if(P.del[f]!==undefined)delete P.del[f];else P.del[f]='';}
-  else{const a=byFile(f);$('vTitle').textContent=a.name+'　'+a.file+'.png';$('vImg').src='art/'+a.file+'.png';$('vInfo').textContent=`類別：${a.cat}　畫風：${a.style}　用在：${a.uses.join('、')||'—'}`;$('dView').showModal();return;}
-  save();grid();pend();
+function tapItem(f){
+  if(mode==='redo'){delete P.del[f];if(f in P.redo)delete P.redo[f];else P.redo[f]='';}
+  else if(mode==='del'){delete P.redo[f];if(f in P.del)delete P.del[f];else P.del[f]='';}
+  else{const a=byFile(f);$('vTitle').textContent=a.name;$('vImg').src='art/'+a.file+'.png';$('vInfo').innerHTML=`<b>檔名</b> <code>${esc(a.file)}.png</code><br><b>類別</b> ${esc(a.cat)}　<b>畫風</b> ${esc(a.style)}<br><b>用在</b> ${esc(a.uses.join('、')||'—')}`;$('dView').showModal();return;}
+  save();renderList();renderPend();
 }
-function setMode(m){mode=mode===m?null:m;$('bRedo').classList.toggle('on',mode==='redo');$('bDel').classList.toggle('on',mode==='del');
-  $('bRedo').textContent=mode==='redo'?'重畫（選取中，按這裡結束）':'重畫';$('bDel').textContent=mode==='del'?'刪除（選取中，按這裡結束）':'刪除';
-  const mb=$('modeBar');mb.style.display=mode?'block':'none';mb.className='mode'+(mode==='del'?' del':'');
-  mb.textContent=mode==='redo'?'重畫模式：點卡片勾選要重畫的圖，可以一次選很多張；再點一次取消。':mode==='del'?'刪除模式：點卡片標成「待刪除」，不會馬上消失；卡片上的「用在」是會受影響的遊戲。':'';grid();}
-$('bRedo').onclick=()=>setMode('redo');$('bDel').onclick=()=>setMode('del');
-$('q').addEventListener('input',e=>{q=e.target.value.trim();grid();});
-function pend(){
-  const n=P.add.length+Object.keys(P.redo).length+Object.keys(P.del).length;$('pendTitle').textContent=`待處理 ${n} 項`;
+function setMode(m){
+  mode=mode===m?null:m;
+  $('bRedo').classList.toggle('act',mode==='redo');$('bDel').classList.toggle('act',mode==='del');
+  const mb=$('modeBar');mb.style.display=mode?'flex':'none';mb.className='mode'+(mode==='del'?' del':'');
+  $('modeText').textContent=mode==='redo'?`重畫模式：點卡片勾選要重畫的圖，可以多選 · 已選 ${Object.keys(P.redo).length} 張`:mode==='del'?`刪除模式：點卡片標成「待刪除」，不會馬上消失 · 已選 ${Object.keys(P.del).length} 張`:'';
+  renderList();
+}
+$('bRedo').onclick=()=>setMode('redo');$('bDel').onclick=()=>setMode('del');$('modeEnd').onclick=()=>setMode(mode);
+$('q').addEventListener('input',e=>{q=e.target.value.trim();page=1;renderList();});
+$('fStyle').onchange=e=>{fs=e.target.value;page=1;renderList();};
+$('fUse').innerHTML='<option value="">用在：全部遊戲</option>'+GAMES.map(g=>`<option>${g}</option>`).join('');
+$('fUse').onchange=e=>{fu=e.target.value;page=1;renderList();};
+document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.vt button').forEach(x=>x.classList.toggle('on',x===b));renderList();});
+
+/* 待處理 */
+function renderPend(){
+  const rk=Object.keys(P.redo),dk=Object.keys(P.del),n=P.add.length+rk.length+dk.length;
+  $('pendTitle').textContent=`待處理 ${n} 項`;
+  if(mode)$('modeText').textContent=mode==='redo'?`重畫模式：點卡片勾選要重畫的圖，可以多選 · 已選 ${rk.length} 張`:`刪除模式：點卡片標成「待刪除」，不會馬上消失 · 已選 ${dk.length} 張`;
+  const row=(k,key,t,s,note,extra)=>`<div class="pi"><div class="h"><b>${esc(t)}</b><button class="x" data-k="${k}" data-key="${esc(key)}" aria-label="移除">✕</button></div><div class="s">${esc(s)}</div>${extra||''}<textarea data-k="${k}" data-key="${esc(key)}" placeholder="備註（選填）">${esc(note)}</textarea></div>`;
   let h='';
-  const row=(kind,key,title,sub,note,extra)=>`<div class="pi"><div class="h"><b>${esc(title)}</b><button class="x" data-k="${kind}" data-key="${esc(key)}" aria-label="移除">✕</button></div><div style="font-size:11px;color:var(--muted)">${esc(sub)}</div>${extra||''}<textarea data-k="${kind}" data-key="${esc(key)}" placeholder="備註（選填）">${esc(note)}</textarea></div>`;
-  if(P.add.length){h+=`<div class="gp">新增 ${P.add.length}</div>`+P.add.map((x,i)=>row('add',i,x.name,x.cat+' · '+x.file,x.note)).join('');}
-  const rk=Object.keys(P.redo);if(rk.length){h+=`<div class="gp">重畫 ${rk.length}</div>`+rk.map(f=>{const a=byFile(f)||{name:f};return row('redo',f,a.name,f+'.png',P.redo[f]);}).join('');}
-  const dk=Object.keys(P.del);if(dk.length){h+=`<div class="gp">刪除 ${dk.length}</div>`+dk.map(f=>{const a=byFile(f)||{name:f,uses:[]};return row('del',f,a.name,f+'.png',P.del[f],`<div class="u">會影響：${esc(a.uses.join('、')||'—')}</div>`);}).join('');}
-  $('pend').innerHTML=h||'<p class="empty">還沒有項目。按右上方「＋ 新增」，或按「重畫」「刪除」後點選卡片。</p>';
-  $('pend').querySelectorAll('.x').forEach(b=>b.onclick=()=>{const k=b.dataset.k,key=b.dataset.key;if(k==='add')P.add.splice(+key,1);else delete P[k][key];save();pend();grid();});
+  if(P.add.length)h+=`<div class="gp">新增 ${P.add.length}</div>`+P.add.map((x,i)=>row('add',i,x.name,[x.cat,x.sub].filter(Boolean).join(' / ')+' · '+x.file,x.note)).join('');
+  if(rk.length)h+=`<div class="gp">重畫 ${rk.length}</div>`+rk.map(f=>row('redo',f,(byFile(f)||{name:f}).name,f+'.png',P.redo[f])).join('');
+  if(dk.length)h+=`<div class="gp">刪除 ${dk.length}</div>`+dk.map(f=>{const a=byFile(f)||{name:f,uses:[]};return row('del',f,a.name,f+'.png',P.del[f],`<div class="u">會影響：${esc(a.uses.join('、')||'—')}</div>`);}).join('');
+  $('pend').innerHTML=h||'<p style="color:var(--t3);font-size:13px;margin:6px 0">還沒有項目。用右上角的「新增」，或按「重畫」「刪除」後點選素材。</p>';
+  $('pend').querySelectorAll('.x').forEach(b=>b.onclick=()=>{const k=b.dataset.k,key=b.dataset.key;if(k==='add')P.add.splice(+key,1);else delete P[k][key];save();renderPend();renderList();});
   $('pend').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{const k=t.dataset.k,key=t.dataset.key;if(k==='add')P.add[+key].note=t.value;else P[k][key]=t.value;save();});
 }
-$('bGen').onclick=()=>{document.querySelector('#nav [data-t="prompt"]').click();};
+$('bGen').onclick=()=>document.querySelector('#nav [data-p="prompt"]').click();
 
 /* 新增 */
-$('aCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
-$('bAdd').onclick=()=>{$('aName').value='';$('aNote').value='';$('aErr').textContent='';$('dAdd').showModal();setTimeout(()=>$('aName').focus(),50);};
-$('aCancel').onclick=()=>$('dAdd').close();$('vClose').onclick=()=>$('dView').close();
+$('aCat').innerHTML=CATS.map(c=>`<option>${esc(c.name)}</option>`).join('');
+function subOpts(){const c=CATS.find(x=>x.name===$('aCat').value);const has=c&&c.children.length;$('aSubWrap').style.display=has?'block':'none';$('aSub').innerHTML=has?c.children.map(s=>`<option>${esc(s)}</option>`).join(''):'';}
+$('aCat').onchange=subOpts;
+$('bAdd').onclick=()=>{$('aName').value='';$('aNote').value='';$('aErr').textContent='';if(cat)$('aCat').value=cat;subOpts();$('dAdd').showModal();setTimeout(()=>$('aName').focus(),50);};
+const closeAdd=()=>$('dAdd').close();$('aCancel').onclick=closeAdd;$('aX').onclick=closeAdd;
+const closeView=()=>$('dView').close();$('vClose').onclick=closeView;$('vX').onclick=closeView;
 $('aName').addEventListener('input',()=>$('aErr').textContent='');
-$('aOk').onclick=()=>{const name=$('aName').value.trim();if(!name){$('aErr').textContent='請先寫名稱';$('aName').focus();return;}
-  let base='new_'+Date.now().toString(36).slice(-5);P.add.push({name,cat:$('aCat').value,note:$('aNote').value.trim(),file:base});save();$('dAdd').close();pend();grid();toast('已加入待處理');};
+$('aOk').onclick=()=>{const name=$('aName').value.trim();if(!name){$('aErr').textContent='請輸入名稱';$('aName').focus();return;}
+  P.add.push({name,cat:$('aCat').value,sub:$('aSub').value||'',note:$('aNote').value.trim(),file:'new_'+Date.now().toString(36).slice(-6)});save();closeAdd();renderPend();renderList();toast('已加入待處理');};
 
 /* 設計規範 */
 const SPEC={
- colors:[['主色 森林綠','#19614F','標題、主要按鈕'],['主色淡','#E4F0E9','選取、成功底色'],['底色 米白','#F6F2EB','整個畫面的底'],['卡片白','#FFFFFF','題目卡、選項卡'],['籃子底','#FBF7EE','分類籃子'],['赭黃','#D99B26','強調'],['陶土橘','#C87A53','強調'],['線條 暖棕','#5C4332','插畫線條'],['邊框 暖米','#D5C3A5','卡片邊框'],['答對 綠','#3BA55C','答對回饋'],['提示 黃','#F2B705','提示光圈'],['警示 磚紅','#A14A2F','答錯、刪除'],['題目紅','#E87A54','顏色題的紅'],['題目藍','#7FB3D5','顏色題的藍'],['題目黃','#F4C44E','顏色題的黃']],
- radius:[['卡片','28px','題目卡、選項卡，邊框 3px'],['籃子','24px 24px 40px 40px','分類籃子，邊框 4px'],['彈窗','20px','家長專區視窗'],['按鈕','999px（全圓）','膠囊形按鈕']],
+ colors:[['主色 森林綠','#19614F','標題、主要按鈕'],['主色淡','#E4F0E9','選取、成功底色'],['底色 米白','#F6F2EB','整個畫面的底'],['卡片白','#FFFFFF','題目卡、選項卡'],['籃子底','#FBF7EE','分類籃子'],['赭黃','#D99B26','強調'],['陶土橘','#C87A53','強調'],['線條 暖棕','#5C4332','插畫線條'],['邊框 暖米','#D5C3A5','卡片邊框'],['答對 綠','#3BA55C','答對回饋'],['提示 黃','#F2B705','提示光圈'],['警示 磚紅','#A14A2F','答錯'],['題目紅','#E87A54','顏色題的紅'],['題目藍','#7FB3D5','顏色題的藍'],['題目黃','#F4C44E','顏色題的黃']],
+ radius:[['卡片','28px','題目卡、選項卡，邊框 3px'],['籃子','24px 24px 40px 40px','分類籃子，邊框 4px'],['彈窗','20px','家長專區視窗'],['按鈕','999px','全圓角膠囊形']],
  shadow:[['卡片','0 5px 0 #E5D9CA','往下 5px 實色，像紙卡疊起來'],['籃子','0 5px 0 #D8C7A8','同上，顏色深一點'],['原則','不用模糊陰影','保持繪本平面感']],
  type:[['字體','Noto Sans TC',''],['首頁標題','28–42px',''],['完成頁標題','32–48px',''],['題目文字','24–34px',''],['卡片文字','20–26px',''],['家長區內文','15px',''],['小孩可點的東西','至少 150×150px','手指一碰就算點到'],['選項間距','32px',''],['首頁格距','24px','']],
- fx:[['答對：放大彈跳','okPop .6s','現有','dog'],['答錯：左右搖晃','wrongWig .5s','現有','banana'],['提示：黃色呼吸光圈','hintPulse 1.2s 2','現有','apple'],['跳舞木頭人：搖擺','dance .8s 2','現有','teddy'],['星星噴發','burst','可加','star'],['按壓下沉','press .25s','可加','cat'],['卡片翻面','flip .7s','可加','rabbit']]
+ fx:[['答對：放大彈跳','okPop .6s','現有','dog'],['答錯：左右搖晃','wrongWig .5s','現有','banana'],['提示：呼吸光圈','hintPulse 1.2s 2','現有','apple'],['跳舞木頭人：搖擺','dance .8s 2','現有','teddy'],['星星噴發','burst','可加','star'],['按壓下沉','press .25s','可加','cat'],['卡片翻面','flip .7s','可加','rabbit']]
 };
 const specText={
+ art:'【插畫畫風】\n溫暖繪本風：暖棕圓潤粗線條 #5C4332、柔和上色、臉頰淡粉紅、表情友善、細節少、外形一眼認得出來。\n透明背景、512×512、物件置中、四周留約 8% 空白、不要文字。\n動物畫全身（變成灰色剪影時也要分得出來）。',
  colors:'【顏色】\n'+SPEC.colors.map(c=>`${c[0]} ${c[1]}（${c[2]}）`).join('\n'),
  radius:'【圓角與邊框】\n'+SPEC.radius.map(c=>`${c[0]} ${c[1]}（${c[2]}）`).join('\n'),
  shadow:'【陰影】\n'+SPEC.shadow.map(c=>`${c[0]} ${c[1]}（${c[2]}）`).join('\n'),
  type:'【字體與尺寸】\n'+SPEC.type.map(c=>`${c[0]} ${c[1]}${c[2]?'（'+c[2]+'）':''}`).join('\n'),
- fx:'【特效動畫】\n'+SPEC.fx.map(c=>`${c[2]}｜${c[0]}`).join('\n')+'\n原則：低刺激，只在答對與完成時有動作，不一直閃爍。',
- art:'【插畫畫風】\n溫暖繪本風：暖棕圓潤粗線條 #5C4332、柔和上色、臉頰淡粉紅、表情友善、細節少、外形一眼認得出來。\n透明背景、512×512、物件置中、四周留約 8% 空白、不要文字。\n動物畫全身（變成灰色剪影時也要分得出來）。'
+ fx:'【特效動畫】\n'+SPEC.fx.map(c=>`${c[2]}｜${c[0]}`).join('\n')+'\n原則：低刺激，只在答對與完成時有動作，不一直閃爍。'
 };
-function specCard(key,title,body){return `<div class="card"><div class="sh"><h3>${title}</h3><button class="btn sm" data-spec="${key}">複製</button></div>${body}</div>`;}
+const sc=(k,t,b,full)=>`<div class="sc"${full?' style="grid-column:1/-1"':''}><div class="h">${t}<button class="btn sm" data-spec="${k}">⧉ 複製</button></div><div class="b">${b}</div></div>`;
 function renderSpec(){
-  const c=SPEC.colors.map(x=>`<div class="swc"><span style="background:${x[1]}"></span>${esc(x[0])}<code>${x[1]}</code></div>`).join('');
-  const r=SPEC.radius.map(x=>`<div class="swc" style="width:96px"><span style="border-radius:${x[1].includes('999')?'999px':x[1].split('（')[0]};border-width:3px;background:${x[0]==='籃子'?'#FBF7EE':'#fff'};width:${x[0]==='按鈕'?'80px':'56px'};height:44px"></span>${esc(x[0])}<code>${esc(x[1])}</code></div>`).join('');
-  const s=`<div class="sw"><div class="swc" style="width:96px"><span style="background:#fff;box-shadow:0 5px 0 #E5D9CA;width:60px"></span>卡片</div><div class="swc" style="width:96px"><span style="background:#FBF7EE;box-shadow:0 5px 0 #D8C7A8;width:60px"></span>籃子</div></div><div class="kv">${SPEC.shadow.map(x=>`${esc(x[0])}：<code>${esc(x[1])}</code> ${esc(x[2])}`).join('<br>')}</div>`;
-  const t=`<div class="kv">${SPEC.type.map(x=>`${esc(x[0])}：<b>${esc(x[1])}</b> <code>${esc(x[2])}</code>`).join('<br>')}</div>`;
-  const f=`<div class="fx">${SPEC.fx.map((x,i)=>`<div class="fxc${x[2]==='可加'?' add':''}"><div class="bx" id="fx${i}"><img src="art/${x[3]}.png" alt=""></div>${esc(x[0])}<small>${x[2]==='現有'?'遊戲裡已經有':'可加（目前沒有）'}</small><button class="btn sm" data-fx="${i}">播放</button></div>`).join('')}</div><p style="font-size:13px;color:var(--muted);margin:8px 0 0">其他可加：彩帶灑落、角色眨眼／點頭、完成時小鯉魚跳出來、按鈕按下的聲音。做不到：3D、精細的角色動畫。</p>`;
-  const art=`<div class="kv">${esc(specText.art).replace(/\n/g,'<br>')}</div>`;
-  $('specGrid').innerHTML=specCard('colors','顏色',`<div class="sw">${c}</div>`)+specCard('radius','圓角與邊框',`<div class="sw">${r}</div>`)+specCard('shadow','陰影',s)+specCard('type','字體與尺寸',t)+specCard('art','插畫畫風',art)+`<div style="grid-column:1/-1">${specCard('fx','特效動畫（點「播放」看效果）',f)}</div>`;
+  const c=`<div class="sw">${SPEC.colors.map(x=>`<div class="swc"><span style="background:${x[1]}"></span>${esc(x[0])}<code>${x[1]}</code></div>`).join('')}</div>`;
+  const r=`<div class="sw">${SPEC.radius.map(x=>`<div class="swc" style="width:90px"><span style="border-radius:${x[0]==='籃子'?'12px 12px 20px 20px':x[1]};border:3px solid #D5C3A5;background:${x[0]==='籃子'?'#FBF7EE':'#fff'};width:${x[0]==='按鈕'?'70px':'48px'};height:40px"></span>${esc(x[0])}<code>${esc(x[1])}</code></div>`).join('')}</div>`;
+  const s=`<div class="sw" style="margin-bottom:8px"><div class="swc" style="width:90px"><span style="background:#fff;box-shadow:0 5px 0 #E5D9CA;width:56px"></span>卡片</div><div class="swc" style="width:90px"><span style="background:#FBF7EE;box-shadow:0 5px 0 #D8C7A8;width:56px"></span>籃子</div></div><div class="kv">${SPEC.shadow.map(x=>`<b>${esc(x[0])}</b> <code>${esc(x[1])}</code> ${esc(x[2])}`).join('<br>')}</div>`;
+  const t=`<div class="kv">${SPEC.type.map(x=>`<b>${esc(x[0])}</b> ${esc(x[1])} <code>${esc(x[2])}</code>`).join('<br>')}</div>`;
+  const f=`<div class="fx">${SPEC.fx.map((x,i)=>`<div class="fxc"><div class="bx" id="fx${i}"><img src="art/${x[3]}.png" alt=""></div>${esc(x[0])}<span class="tag ${x[2]==='現有'?'ft':'fa'}">${x[2]}</span><button class="btn ${x[2]==='現有'?'pri':''} sm" data-fx="${i}">▶ 播放</button></div>`).join('')}</div><p class="kv" style="margin:8px 0 0">其他可加：彩帶灑落、角色眨眼／點頭、完成時小鯉魚跳出來、按鈕按下的聲音。做不到：3D、精細的角色動畫。</p>`;
+  $('specGrid').innerHTML=sc('colors','顏色',c)+sc('radius','圓角與邊框',r)+sc('shadow','陰影',s)+sc('type','字體與尺寸',t)+sc('art','插畫畫風',`<div class="kv">${esc(specText.art).replace(/\n/g,'<br>')}</div>`)+sc('fx','特效動畫（點「播放」看效果）',f,true);
   $('specGrid').querySelectorAll('[data-spec]').forEach(b=>b.onclick=()=>copy(specText[b.dataset.spec]));
   $('specGrid').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>play(+b.dataset.fx));
 }
 function play(i){const e=$('fx'+i),a=SPEC.fx[i][1];e.style.animation='none';void e.offsetWidth;
-  if(a==='burst'){for(let k=0;k<10;k++){const s=document.createElement('span');s.className='spark';s.textContent='★';const g=k/10*6.283;s.style.setProperty('--x',Math.cos(g)*52+'px');s.style.setProperty('--y',Math.sin(g)*52+'px');e.appendChild(s);setTimeout(()=>s.remove(),850);}e.style.animation='okPop .6s';}
+  if(a==='burst'){for(let k=0;k<10;k++){const s=document.createElement('span');s.className='spark';s.textContent='★';const g=k/10*6.283;s.style.setProperty('--x',Math.cos(g)*48+'px');s.style.setProperty('--y',Math.sin(g)*48+'px');e.appendChild(s);setTimeout(()=>s.remove(),850);}e.style.animation='okPop .6s';}
   else e.style.animation=a;}
 $('copyAllSpec').onclick=()=>copy(Object.values(specText).join('\n\n'));
-const allSpec=()=>[specText.art,specText.colors,specText.radius,specText.shadow].join('\n\n');
+const coreSpec=()=>[specText.art,specText.colors,specText.radius,specText.shadow].join('\n\n');
 
 /* 指令 */
 function renderPrompts(){
-  const rk=Object.keys(P.redo),dk=Object.keys(P.del);
-  if(!P.add.length&&!rk.length&&!dk.length){$('pGem').textContent='還沒有待處理的項目。先到「素材清單」新增、勾選重畫或刪除。';$('pCla').textContent=$('pGem').textContent;return;}
-  let g=`你是《${GAME.name}》的插畫設計師（我是家長，另一個 AI 是工程師）。這是給 2～3 歲、發展較慢的孩子在平板上玩的學習遊戲。請照下方設計規範處理以下項目。\n\n`;
-  let n=1;
-  if(P.add.length){g+='【新增】請畫新圖：\n'+P.add.map(x=>`${n++}. ${x.file}｜${x.name}（類別：${x.cat}）${x.note?'\n   備註：'+x.note:''}`).join('\n')+'\n\n';}
-  if(rk.length){g+='【重畫】請重畫這些現有的圖（檔名不變，內容要一眼認得出是同一樣東西）：\n'+rk.map(f=>{const a=byFile(f);return `${n++}. ${f}｜${a?a.name:f}（現在是${a?a.style:''}風）${P.redo[f]?'\n   備註：'+P.redo[f]:''}`;}).join('\n')+'\n\n';}
-  if(dk.length){g+='【刪除】這些圖不再使用，請從你的素材庫移除，之後不用再交：\n'+dk.map(f=>{const a=byFile(f);return `- ${f}｜${a?a.name:f}${P.del[f]?'（'+P.del[f]+'）':''}`;}).join('\n')+'\n\n';}
-  g+=`【交付方式】\n1. 每張圖用 SVG 寫在同一份 HTML 裡，格式：<svg id="檔名" viewBox="0 0 512 512">…</svg>，id 一定要跟上面的檔名一樣。\n2. 頁面上每張圖下面寫中文名稱，方便家長檢查。\n3. 如果你能直接修改 GitHub 倉庫 ${GAME.repo}，請把這份 HTML 存到 deliveries/ 資料夾，檔名用日期，例如 deliveries/2026-12-28.html。不能的話，直接給我整份 HTML 就好。\n4. 不要畫文字、不要背景，交付前自我檢查張數和檔名。\n\n`+allSpec();
+  const rk=Object.keys(P.redo),dk=Object.keys(P.del),n=P.add.length+rk.length+dk.length;
+  $('promptDs').textContent=`依素材清單的待處理項目自動產生 · 目前 ${n} 項`;
+  if(!n){const m='還沒有待處理的項目。先到「素材清單」用右上角的新增、重畫、刪除。';$('pGem').textContent=m;$('pCla').textContent=m;return;}
+  let g=`你是《${GAME.name}》的插畫設計師（我是家長，另一個 AI 是工程師）。這是給 2～3 歲、發展較慢的孩子在平板上玩的學習遊戲。請照下方設計規範處理以下項目。\n\n`,i=1;
+  if(P.add.length)g+='【新增】請畫新圖：\n'+P.add.map(x=>`${i++}. ${x.file}｜${x.name}（類別：${[x.cat,x.sub].filter(Boolean).join(' / ')}）${x.note?'\n   備註：'+x.note:''}`).join('\n')+'\n\n';
+  if(rk.length)g+='【重畫】請重畫這些現有的圖（檔名不變，內容要一眼認得出是同一樣東西）：\n'+rk.map(f=>{const a=byFile(f);return `${i++}. ${f}｜${a?a.name:f}（現在是${a?a.style:''}風）${P.redo[f]?'\n   備註：'+P.redo[f]:''}`;}).join('\n')+'\n\n';
+  if(dk.length)g+='【刪除】這些圖不再使用，請從你的素材庫移除，之後不用再交：\n'+dk.map(f=>{const a=byFile(f);return `- ${f}｜${a?a.name:f}${P.del[f]?'（'+P.del[f]+'）':''}`;}).join('\n')+'\n\n';
+  g+=`【交付方式】\n1. 每張圖用 SVG 寫在同一份 HTML 裡，格式：<svg id="檔名" viewBox="0 0 512 512">…</svg>，id 一定要跟上面的檔名一樣。\n2. 頁面上每張圖下面寫中文名稱，方便家長檢查。\n3. 如果你能直接修改 GitHub 倉庫 ${GAME.repo}，請把這份 HTML 存到 deliveries/ 資料夾，檔名用日期，例如 deliveries/2026-12-28.html。不能的話，直接給我整份 HTML 就好。\n4. 不要畫文字、不要背景，交付前自我檢查張數和檔名。\n\n`+coreSpec();
   let c=`這是《${GAME.name}》（${GAME.url}）的素材更新，Gemini 交回的 SVG 已經由家長看過。請照下列項目修改遊戲：\n\n`;
-  if(P.add.length)c+='【新增】\n'+P.add.map(x=>`- ${x.file}｜${x.name}（類別：${x.cat}）${x.note?'｜備註：'+x.note:''}\n  → 轉成 512×512 透明 PNG 放進 art/；加進哪個遊戲、題庫哪一類，先問家長再做`).join('\n')+'\n\n';
+  if(P.add.length)c+='【新增】\n'+P.add.map(x=>`- ${x.file}｜${x.name}（類別：${[x.cat,x.sub].filter(Boolean).join(' / ')}）${x.note?'｜備註：'+x.note:''}\n  → 轉成 512×512 透明 PNG 放進 art/；加進哪個遊戲、題庫哪一類，先問家長再做`).join('\n')+'\n\n';
   if(rk.length)c+='【重畫】換掉同檔名的圖：\n'+rk.map(f=>{const a=byFile(f);return `- ${f}.png｜${a?a.name:f}｜用在：${a?a.uses.join('、'):'—'}`;}).join('\n')+'\n\n';
   if(dk.length)c+='【刪除】\n'+dk.map(f=>{const a=byFile(f);return `- ${f}.png｜${a?a.name:f}｜用在：${a?a.uses.join('、'):'—'}\n  → 從遊戲資料（題庫、清單）拿掉，確認不會出現破圖`;}).join('\n')+'\n\n';
-  c+=`【做法】\n1. 從家長貼的 HTML 取出 <svg id="檔名">，轉成 512×512 透明 PNG，裁掉多餘透明邊，四周留約 8%。\n2. 改之前先備份；改完覆蓋原檔，不要另外交付新檔。\n3. 改完驗證：每一張圖都讀得到、script 區塊數量沒變、9 個遊戲每一關各跑一次、剪影分得出來、平板橫直放版面正常。\n4. 回報時講清楚每張圖換在哪個遊戲、哪個畫面。\n5. 同步更新設計素材總表（${GAME.repo}）的 assets.json 和 art/。`;
+  c+=`【做法】\n1. 從家長貼的 HTML（或倉庫 ${GAME.repo} 的 deliveries/）取出 <svg id="檔名">，轉成 512×512 透明 PNG，裁掉多餘透明邊，四周留約 8%。\n2. 改之前先備份；改完覆蓋原檔，不要另外交付新檔。\n3. 改完驗證：每一張圖都讀得到、script 區塊數量沒變、9 個遊戲每一關各跑一次、剪影分得出來、平板橫直放版面正常。\n4. 回報時講清楚每張圖換在哪個遊戲、哪個畫面。\n5. 同步更新設計素材總表（${GAME.repo}）的 assets.json 和 art/。`;
   $('pGem').textContent=g;$('pCla').textContent=c;
 }
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent));
+$('clearPend').onclick=()=>{const n=P.add.length+Object.keys(P.redo).length+Object.keys(P.del).length;if(!n){toast('目前沒有待處理項目');return;}
+  if(!$('clearPend').dataset.arm){$('clearPend').dataset.arm='1';$('clearPend').textContent=`確定清空 ${n} 項？再按一次`;setTimeout(()=>{delete $('clearPend').dataset.arm;$('clearPend').textContent='清空待處理';},3000);return;}
+  delete $('clearPend').dataset.arm;$('clearPend').textContent='清空待處理';P={add:[],redo:{},del:{}};save();renderPend();renderList();renderPrompts();toast('已清空');};
 function copy(t){(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已複製')).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('已複製');}catch(e){toast('複製失敗，請手動選取');}ta.remove();});}
 
 /* 貼上比對 */
 $('paste').addEventListener('input',cmp);$('clearPaste').onclick=()=>{$('paste').value='';cmp();};
 function cmp(){
   const box=$('cmp');box.innerHTML='';const html=$('paste').value;if(!html.trim())return;
-  const doc=new DOMParser().parseFromString(html,'text/html');const svgs=[...doc.querySelectorAll('svg[id]')];
-  if(!svgs.length){box.innerHTML='<p class="empty">找不到 &lt;svg id="檔名"&gt;，請確認 Gemini 有照格式交。</p>';return;}
-  svgs.forEach(s=>{s.querySelectorAll('script,foreignObject').forEach(x=>x.remove());[...s.querySelectorAll('*'),s].forEach(el=>[...el.attributes].forEach(at=>{if(/^on/i.test(at.name)||/javascript:/i.test(at.value))el.removeAttribute(at.name);}));
+  const svgs=[...new DOMParser().parseFromString(html,'text/html').querySelectorAll('svg[id]')];
+  if(!svgs.length){box.innerHTML='<p class="kv">找不到 &lt;svg id="檔名"&gt;，請確認 Gemini 有照格式交。</p>';return;}
+  svgs.forEach(s=>{s.querySelectorAll('script,foreignObject').forEach(x=>x.remove());[s,...s.querySelectorAll('*')].forEach(el=>[...el.attributes].forEach(at=>{if(/^on/i.test(at.name)||/javascript:/i.test(at.value))el.removeAttribute(at.name);}));
     const id=s.getAttribute('id'),a=byFile(id),n=P.add.find(x=>x.file===id);
     const d=document.createElement('div');d.className='cmpc';
-    d.innerHTML=`<div style="font-size:13px;font-weight:700;margin-bottom:4px">${esc(a?a.name:n?n.name:id)} <span style="font:11px ui-monospace,monospace;color:var(--muted)">${esc(id)}</span></div><div class="two"><div><span>舊圖</span>${a?`<img src="art/${esc(id)}.png" alt="">`:'<em style="font-size:12px;color:var(--muted)">新增，沒有舊圖</em>'}</div><div class="nw"><span>新圖</span></div></div>`;
+    d.innerHTML=`<div style="font-weight:600;margin-bottom:4px">${esc(a?a.name:n?n.name:id)} <span class="kv" style="font-weight:400"><code>${esc(id)}</code></span></div><div class="two"><div><span>舊圖</span>${a?`<img src="art/${esc(id)}.png" alt="">`:'<em class="kv">新增，沒有舊圖</em>'}</div><div class="nw"><span>新圖</span></div></div>`;
     const blob=new Blob([new XMLSerializer().serializeToString(s).replace(/^<svg(?![^>]*xmlns=)/,'<svg xmlns="http://www.w3.org/2000/svg"')],{type:'image/svg+xml'});
     const im=document.createElement('img');im.src=URL.createObjectURL(blob);im.alt='';d.querySelector('.nw').appendChild(im);box.appendChild(d);});
 }
 
-fetch('assets.json').then(r=>r.json()).then(j=>{A=j;chips();grid();pend();renderSpec();}).catch(()=>{$('meta').textContent='讀不到 assets.json';});
+fetch('assets.json').then(r=>r.json()).then(j=>{A=j.map(a=>({sub:'',...a}));renderTree();renderList();renderPend();renderSpec();}).catch(()=>{$('meta').textContent='讀不到 assets.json';});
 }
 </script>
 </body>
