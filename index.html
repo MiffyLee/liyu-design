@@ -136,6 +136,7 @@ button{font:inherit;cursor:pointer}
   <div class="fbar">
    <span class="lb">篩選</span>
    <input class="inp" id="q" type="search" placeholder="快速查找名稱或檔名" aria-label="快速查找">
+   <select class="sel" id="fCat" aria-label="類別"></select>
    <select class="sel" id="fStyle" aria-label="畫風"><option value="">畫風：全部</option><option>色鉛筆</option><option>平塗</option><option>水彩</option></select>
    <select class="sel" id="fUse" aria-label="用在哪個遊戲"></select>
    <div class="vt"><button class="on" data-v="card">▦ 卡片</button><button data-v="list">☰ 列表</button></div>
@@ -267,6 +268,7 @@ function renderTree(){
   });
   $('tree').innerHTML=h;
   $('tree').querySelectorAll('.tn').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sub=b.dataset.s;page=1;renderTree();renderList();});
+  if($('fCat').options.length)$('fCat').value=cat?cat+'|'+sub:'';
 }
 $('treeQ').addEventListener('input',e=>{treeQ=e.target.value.trim();renderTree();});
 
@@ -316,6 +318,8 @@ function setMode(m){
 $('bRedo').onclick=()=>setMode('redo');$('bDel').onclick=()=>setMode('del');$('modeEnd').onclick=()=>setMode(mode);
 $('q').addEventListener('input',e=>{q=e.target.value.trim();page=1;renderList();});
 $('fStyle').onchange=e=>{fs=e.target.value;page=1;renderList();};
+function renderCatSel(){$('fCat').innerHTML='<option value="">類別：全部</option>'+CATS.map(c=>c.children.length?`<optgroup label="${esc(c.name)}"><option value="${esc(c.name)}|">${esc(c.name)}（全部）</option>${c.children.map(x=>`<option value="${esc(c.name)}|${esc(x)}">${esc(x)}</option>`).join('')}</optgroup>`:`<option value="${esc(c.name)}|">${esc(c.name)}</option>`).join('');$('fCat').value=cat?cat+'|'+sub:'';}
+$('fCat').onchange=e=>{const v=e.target.value.split('|');cat=v[0]||'';sub=v[1]||'';page=1;renderTree();renderList();};
 $('fUse').innerHTML='<option value="">用在：全部遊戲</option>'+GAMES.map(g=>`<option>${g}</option>`).join('');
 $('fUse').onchange=e=>{fu=e.target.value;page=1;renderList();};
 document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.vt button').forEach(x=>x.classList.toggle('on',x===b));renderList();});
@@ -417,7 +421,7 @@ function cmp(){
     const im=document.createElement('img');im.src=URL.createObjectURL(blob);im.alt='';d.querySelector('.nw').appendChild(im);box.appendChild(d);});
 }
 
-fetch('assets.json').then(r=>r.json()).then(j=>{A=j.map(a=>({sub:'',...a}));renderTree();renderList();renderPend();renderSpec();}).catch(()=>{$('meta').textContent='讀不到 assets.json';});
+fetch('assets.json').then(r=>r.json()).then(j=>{A=j.map(a=>({sub:'',...a}));renderCatSel();renderTree();renderList();renderPend();renderSpec();}).catch(()=>{$('meta').textContent='讀不到 assets.json';});
 }
 </script>
 </body>
