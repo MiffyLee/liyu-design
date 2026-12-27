@@ -201,7 +201,7 @@ button{font:inherit;cursor:pointer}
 <div class="box">
  <div class="bh"><div><div class="ti">指令</div><div class="ds" id="promptDs">依素材清單的待處理項目自動產生</div></div><div class="acts"><button class="btn" id="clearPend">清空待處理</button></div></div>
  <div class="pgrid">
-  <div class="sc"><div class="h">① 給 Gemini（設計師）<button class="btn pri sm" data-copy="pGem">⧉ 複製</button></div><div class="b"><div class="pre" id="pGem"></div></div></div>
+  <div class="sc"><div class="h">① 給 Gemini（設計師）<span style="display:flex;gap:6px"><button class="btn sm" id="dlSheet">⬇ 下載對照圖</button><button class="btn pri sm" data-copy="pGem">⧉ 複製</button></span></div><div class="b"><div class="pre" id="pGem"></div></div></div>
   <div class="sc"><div class="h">② 給 Claude（工程師）<button class="btn pri sm" data-copy="pCla">⧉ 複製</button></div><div class="b"><div class="pre" id="pCla"></div></div></div>
   <div class="sc" style="grid-column:1/-1"><div class="h">③ 貼上 Gemini 交回的 HTML<button class="btn sm" id="clearPaste">清空</button></div><div class="b"><textarea class="paste" id="paste" placeholder="把 Gemini 交回的整份 HTML 貼在這裡。每張圖要是 &lt;svg id=&quot;檔名&quot;&gt;…&lt;/svg&gt;，貼上後新舊圖會並排顯示" aria-label="貼上 Gemini 交回的 HTML"></textarea><div class="cmp" id="cmp"></div></div></div>
  </div>
@@ -393,7 +393,7 @@ function renderPrompts(){
   if(P.add.length)g+='【新增】請畫新圖：\n'+P.add.map(x=>`${i++}. ${x.file}｜${x.name}（類別：${[x.cat,x.sub].filter(Boolean).join(' / ')}）${x.note?'\n   備註：'+x.note:''}`).join('\n')+'\n\n';
   if(rk.length)g+='【重畫】請重畫這些現有的圖（檔名不變，內容要一眼認得出是同一樣東西）：\n'+rk.map(f=>{const a=byFile(f);return `${i++}. ${f}｜${a?a.name:f}（現在是${a?a.style:''}風）${P.redo[f]?'\n   備註：'+P.redo[f]:''}`;}).join('\n')+'\n\n';
   if(dk.length)g+='【刪除】這些圖不再使用，請從你的素材庫移除，之後不用再交：\n'+dk.map(f=>{const a=byFile(f);return `- ${f}｜${a?a.name:f}${P.del[f]?'（'+P.del[f]+'）':''}`;}).join('\n')+'\n\n';
-  g+=`【交付方式】\n1. 每張圖用 SVG 寫在同一份 HTML 裡，格式：<svg id="檔名" viewBox="0 0 512 512">…</svg>，id 一定要跟上面的檔名一樣。\n2. 頁面上每張圖下面寫中文名稱，方便家長檢查。\n3. 如果你能直接修改 GitHub 倉庫 ${GAME.repo}，請把這份 HTML 存到 deliveries/ 資料夾，檔名用日期，例如 deliveries/2026-12-28.html。不能的話，直接給我整份 HTML 就好。\n4. 不要畫文字、不要背景，交付前自我檢查張數和檔名。\n\n`+coreSpec();
+  g+=`【參考圖】${rk.length?'我附上一張「對照圖」，裡面是要重畫的舊圖，每張下面標了檔名，請參考它的內容和構圖重畫。':'（這次沒有要重畫的舊圖）'}\n\n【交付方式】\n1. 不要給檔案或下載連結，直接把 SVG 程式碼寫在你的回覆文字裡。\n2. 每張圖一段，格式：<svg id="檔名" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">…</svg>，id 一定要跟上面的檔名一樣。\n3. 每段 SVG 前面用一行寫「檔名｜中文名稱」，方便家長檢查。\n4. 不要畫文字、不要背景（透明），交付前自我檢查張數和檔名。\n\n`+coreSpec();
   let c=`這是《${GAME.name}》（${GAME.url}）的素材更新，Gemini 交回的 SVG 已經由家長看過。請照下列項目修改遊戲：\n\n`;
   if(P.add.length)c+='【新增】\n'+P.add.map(x=>`- ${x.file}｜${x.name}（類別：${[x.cat,x.sub].filter(Boolean).join(' / ')}）${x.note?'｜備註：'+x.note:''}\n  → 轉成 512×512 透明 PNG 放進 art/；加進哪個遊戲、題庫哪一類，先問家長再做`).join('\n')+'\n\n';
   if(rk.length)c+='【重畫】換掉同檔名的圖：\n'+rk.map(f=>{const a=byFile(f);return `- ${f}.png｜${a?a.name:f}｜用在：${a?a.uses.join('、'):'—'}`;}).join('\n')+'\n\n';
@@ -401,6 +401,17 @@ function renderPrompts(){
   c+=`【做法】\n1. 從家長貼的 HTML（或倉庫 ${GAME.repo} 的 deliveries/）取出 <svg id="檔名">，轉成 512×512 透明 PNG，裁掉多餘透明邊，四周留約 8%。\n2. 改之前先備份；改完覆蓋原檔，不要另外交付新檔。\n3. 改完驗證：每一張圖都讀得到、script 區塊數量沒變、9 個遊戲每一關各跑一次、剪影分得出來、平板橫直放版面正常。\n4. 回報時講清楚每張圖換在哪個遊戲、哪個畫面。\n5. 同步更新設計素材總表（${GAME.repo}）的 assets.json 和 art/。`;
   $('pGem').textContent=g;$('pCla').textContent=c;
 }
+$('dlSheet').onclick=async()=>{
+  const rk=Object.keys(P.redo);if(!rk.length){toast('沒有要重畫的圖，先到素材清單勾選');return;}
+  const C=360,cols=Math.min(3,rk.length),rows=Math.ceil(rk.length/cols),cv=document.createElement('canvas');
+  cv.width=Math.max(cols*C,600);cv.height=rows*(C+60)+50;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+  x.fillStyle='#6B4A3A';x.font='bold 22px sans-serif';x.fillText('《鯉魚的遊戲時間》要重畫的舊圖（對照用）',16,34);
+  const load=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});
+  for(let i=0;i<rk.length;i++){const f=rk[i],a=byFile(f),cx=(i%cols)*C,cy=50+Math.floor(i/cols)*(C+60);
+    x.fillStyle='#FAF6F2';x.fillRect(cx+10,cy,C-20,C-20);const im=await load('art/'+f+'.png');if(im)x.drawImage(im,cx+30,cy+20,C-60,C-60);
+    x.fillStyle='#2B2A26';x.font='bold 20px sans-serif';x.fillText((a?a.name:f),cx+14,cy+C+8);x.fillStyle='#8A5E4B';x.font='16px monospace';x.fillText(f,cx+14,cy+C+32);}
+  const a=document.createElement('a');a.download='對照圖_'+new Date().toLocaleDateString('sv')+'.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('已下載對照圖');
+};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent));
 $('clearPend').onclick=()=>{const n=P.add.length+Object.keys(P.redo).length+Object.keys(P.del).length;if(!n){toast('目前沒有待處理項目');return;}
   if(!$('clearPend').dataset.arm){$('clearPend').dataset.arm='1';$('clearPend').textContent=`確定清空 ${n} 項？再按一次`;setTimeout(()=>{delete $('clearPend').dataset.arm;$('clearPend').textContent='清空待處理';},3000);return;}
