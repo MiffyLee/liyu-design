@@ -302,7 +302,7 @@ function renderList(){
   $('pg').innerHTML=pg;$('pg').querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{page=+b.dataset.g;renderList();window.scrollTo({top:0});});
 }
 function tapItem(f){
-  if(mode==='redo'){delete P.del[f];if(f in P.redo)delete P.redo[f];else P.redo[f]='';}
+  if(mode==='redo'){delete P.del[f];if(f in P.redo)delete P.redo[f];else P.redo[f]=(byFile(f)||{}).tip||'';}
   else if(mode==='del'){delete P.redo[f];if(f in P.del)delete P.del[f];else P.del[f]='';}
   else{const a=byFile(f);$('vTitle').textContent=a.name;$('vImg').src='art/'+a.file+'.png';$('vInfo').innerHTML=`<b>檔名</b> <code>${esc(a.file)}.png</code><br><b>類別</b> ${esc(a.cat)}　<b>畫風</b> ${esc(a.style)}<br><b>用在</b> ${esc(a.uses.join('、')||'—')}`;$('dView').showModal();return;}
   save();renderList();renderPend();
