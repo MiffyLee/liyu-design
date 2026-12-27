@@ -200,7 +200,7 @@ button{font:inherit;cursor:pointer}
 <div class="box">
  <div class="bh"><div><div class="ti">指令</div><div class="ds" id="promptDs">依素材清單的待處理項目自動產生</div></div><div class="acts"><button class="btn" id="clearPend">清空待處理</button></div></div>
  <div class="pgrid">
-  <div class="sc"><div class="h">① 給 Gemini（設計師）<span style="display:flex;gap:6px"><button class="btn sm" id="dlSheet">⬇ 下載對照圖</button><button class="btn pri sm" data-copy="pGem">⧉ 複製</button></span></div><div class="b"><div class="pre" id="pGem"></div></div></div>
+  <div class="sc"><div class="h">① 給 Gemini（設計師）<span style="display:flex;gap:6px"><button class="btn sm" id="dlSheet">⧉ 複製對照圖</button><button class="btn pri sm" data-copy="pGem">⧉ 複製</button></span></div><div class="b"><div class="pre" id="pGem"></div></div></div>
   <div class="sc"><div class="h">② 給 Claude（工程師）<button class="btn pri sm" data-copy="pCla">⧉ 複製</button></div><div class="b"><div class="pre" id="pCla"></div></div></div>
   <div class="sc" style="grid-column:1/-1"><div class="h">③ 貼上 Gemini 交回的 HTML<button class="btn sm" id="clearPaste">清空</button></div><div class="b"><textarea class="paste" id="paste" placeholder="把 Gemini 交回的整份 HTML 貼在這裡。每張圖要是 &lt;svg id=&quot;檔名&quot;&gt;…&lt;/svg&gt;，貼上後新舊圖會並排顯示" aria-label="貼上 Gemini 交回的 HTML"></textarea><div class="cmp" id="cmp"></div></div></div>
  </div>
@@ -400,8 +400,7 @@ function renderPrompts(){
   c+=`【做法】\n1. 從家長貼的 HTML（或倉庫 ${GAME.repo} 的 deliveries/）取出 <svg id="檔名">，轉成 512×512 透明 PNG，裁掉多餘透明邊，四周留約 8%。\n2. 改之前先備份；改完覆蓋原檔，不要另外交付新檔。\n3. 改完驗證：每一張圖都讀得到、script 區塊數量沒變、9 個遊戲每一關各跑一次、剪影分得出來、平板橫直放版面正常。\n4. 回報時講清楚每張圖換在哪個遊戲、哪個畫面。\n5. 同步更新設計素材總表（${GAME.repo}）的 assets.json 和 art/。`;
   $('pGem').textContent=g;$('pCla').textContent=c;
 }
-$('dlSheet').onclick=async()=>{
-  const rk=Object.keys(P.redo);if(!rk.length){toast('沒有要重畫的圖，先到素材清單勾選');return;}
+async function buildSheet(rk){
   const C=360,cols=Math.min(3,rk.length),rows=Math.ceil(rk.length/cols),cv=document.createElement('canvas');
   cv.width=Math.max(cols*C,600);cv.height=rows*(C+60)+50;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
   x.fillStyle='#6B4A3A';x.font='bold 22px sans-serif';x.fillText('《鯉魚的遊戲時間》要重畫的舊圖（對照用）',16,34);
@@ -409,7 +408,13 @@ $('dlSheet').onclick=async()=>{
   for(let i=0;i<rk.length;i++){const f=rk[i],a=byFile(f),cx=(i%cols)*C,cy=50+Math.floor(i/cols)*(C+60);
     x.fillStyle='#FAF6F2';x.fillRect(cx+10,cy,C-20,C-20);const im=await load('art/'+f+'.png');if(im)x.drawImage(im,cx+30,cy+20,C-60,C-60);
     x.fillStyle='#2B2A26';x.font='bold 20px sans-serif';x.fillText((a?a.name:f),cx+14,cy+C+8);x.fillStyle='#8A5E4B';x.font='16px monospace';x.fillText(f,cx+14,cy+C+32);}
-  const a=document.createElement('a');a.download='對照圖_'+new Date().toLocaleDateString('sv')+'.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('已下載對照圖');
+  return cv;
+}
+$('dlSheet').onclick=()=>{
+  const rk=Object.keys(P.redo);if(!rk.length){toast('沒有要重畫的圖，先到素材清單勾選');return;}
+  const cvP=buildSheet(rk),blobP=cvP.then(cv=>new Promise(r=>cv.toBlob(r,'image/png')));
+  const fallback=()=>cvP.then(cv=>{const a=document.createElement('a');a.download='對照圖_'+new Date().toLocaleDateString('sv')+'.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('這個瀏覽器不能複製圖片，已改成下載');});
+  try{navigator.clipboard.write([new ClipboardItem({'image/png':blobP})]).then(()=>toast('已複製對照圖，到 Gemini 按 Ctrl＋V 貼上'),fallback);}catch(e){fallback();}
 };
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent));
 $('clearPend').onclick=()=>{const n=P.add.length+Object.keys(P.redo).length+Object.keys(P.del).length;if(!n){toast('目前沒有待處理項目');return;}
