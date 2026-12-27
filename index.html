@@ -77,6 +77,27 @@ button{font:inherit;cursor:pointer}
 .vt{display:inline-flex;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-left:auto}
 .vt button{border:0;background:#fff;height:30px;padding:0 11px;font-size:13px;color:var(--t2)}
 .vt button.on{background:var(--pri-bg);color:var(--pri-d)}
+.imv{display:none;padding:12px 16px}
+.imv .ib{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.imv .src{font-size:12px;color:var(--t3)}
+.ic{border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;display:flex;gap:12px;align-items:center;margin-bottom:8px;background:#fff}
+.ic.blank{opacity:.7}
+.ic .pv{text-align:center;font-size:12px;color:var(--t3)}
+.ic .pv .im{width:84px;height:84px;border-radius:var(--r);background:#FAF6F2;display:grid;place-items:center;margin-bottom:2px}
+.ic .pv .im img{max-width:92%;max-height:92%}
+.ic .pv.nw .im{background:#FFF3E8}
+.ic .ar{color:var(--t4)}
+.ic .mn{flex:1;min-width:0}
+.ic .hd{margin-bottom:6px;font-size:14px}
+.ic .op{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ic .op .sel,.ic .op .inp{height:28px;font-size:13px;width:auto;max-width:260px}
+.ty{font-size:12px;padding:1px 8px;border-radius:4px;border:1px solid;margin-right:4px}
+.ty-same{color:#389E0D;background:#F6FFED;border-color:#B7EB8F}.ty-mis{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-bd)}
+.ty-new{color:#0958D9;background:#E6F4FF;border-color:#91CAFF}.ty-blank{color:var(--err);background:var(--err-bg);border-color:var(--err-bd)}
+.imf{display:flex;gap:6px;flex-wrap:wrap}
+.imft{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.imerr{font-size:12px;color:var(--err);min-height:16px}
+.mono{font:12px ui-monospace,Menlo,monospace;color:var(--t3)}
 .mode{display:none;margin:10px 16px 0;background:var(--pri-bg2);border:1px solid var(--pri-bd);border-radius:var(--r2);padding:7px 12px;font-size:13px;color:#6B4A3A;justify-content:space-between;align-items:center;gap:8px}
 .mode.del{background:var(--err-bg);border-color:#FFCCC7;color:var(--err)}
 .mode button{border:0;background:none;color:inherit;text-decoration:underline;font-size:13px}
@@ -130,8 +151,9 @@ button{font:inherit;cursor:pointer}
  <div class="box">
   <div class="bh">
    <div><div class="crumb" id="crumb">全部</div><div class="ti" id="title">全部素材<small></small></div></div>
-   <div class="acts"><button class="btn pri" id="bAdd">＋ 新增</button><button class="btn" id="bRedo">✎ 重畫</button><button class="btn dng" id="bDel">🗑 刪除</button></div>
+   <div class="acts"><button class="btn pri" id="bAdd">＋ 新增</button><button class="btn" id="bRedo">✎ 重畫</button><button class="btn dng" id="bDel">🗑 刪除</button><button class="btn" id="bImp">⇪ 新圖匯入 <span class="tag t-new" id="impN" style="margin:0"></span></button></div>
   </div>
+  <div id="assetView">
   <div class="fbar">
    <span class="lb">篩選</span>
    <input class="inp" id="q" type="search" placeholder="快速查找名稱或檔名" aria-label="快速查找">
@@ -144,6 +166,8 @@ button{font:inherit;cursor:pointer}
   <div id="list"></div>
   <div class="lg"><span><i class="dot d-pen"></i>色鉛筆</span><span><i class="dot d-flat"></i>平塗</span><span><i class="dot d-wat"></i>水彩</span></div>
   <div class="pg" id="pg"></div>
+  </div>
+  <div class="imv" id="impView"></div>
  </div>
  <div class="box pend"><div class="bh"><div class="ti" id="pendTitle">待處理 0 項</div><button class="btn pri" id="bGen">產生指令</button></div><div class="body" id="pend"></div></div>
 </div>
@@ -436,6 +460,62 @@ function cmp(){
     const im=document.createElement('img');im.src=URL.createObjectURL(blob);im.alt='';d.querySelector('.nw').appendChild(im);box.appendChild(d);});
 }
 
+let IMP={source:'',items:[]},IC={},impOn=false,impF='all';
+const IKEY='liyu-design-import-v1';
+const ILAB={same:'同名',mis:'錯位',new:'新圖',blank:'空白'};
+function icLoad(){try{const o=JSON.parse(localStorage.getItem(IKEY)||'{}');IC=o.source===IMP.source?(o.c||{}):{};}catch(e){IC={};}}
+function icSave(){try{localStorage.setItem(IKEY,JSON.stringify({source:IMP.source,c:IC}));}catch(e){}}
+function impCount(){return IMP.items.filter(x=>x.type!=='blank').length;}
+function catOpts(v){return CATS.map(c=>`<option${c.name===v?' selected':''}>${esc(c.name)}</option>`).join('');}
+function fileOpts(v){return '<option value="">選擇要取代哪一張</option>'+A.map(a=>`<option value="${esc(a.file)}"${a.file===v?' selected':''}>${esc(a.name)}　${esc(a.file)}</option>`).join('');}
+function setImp(on){impOn=on;$('assetView').style.display=on?'none':'';$('impView').style.display=on?'block':'none';$('bImp').classList.toggle('act',on);
+  if(on){$('crumb').textContent='全部 / 新圖匯入';$('title').innerHTML='新圖匯入<small>'+impCount()+' 張</small>';renderImp();}else renderList();}
+$('bImp').onclick=()=>setImp(!impOn);
+['bAdd','bRedo','bDel'].forEach(id=>$(id).addEventListener('click',()=>{if(impOn)setImp(false);},true));
+function renderImp(){
+  const v=$('impView'),its=IMP.items;
+  if(!its.length){v.innerHTML='<div class="ib"><div>目前沒有待匯入的新圖。<div class="src">把 Gemini 畫好的圖或壓縮檔交給 Claude，Claude 比對後會放到這裡。</div></div><button class="btn" id="impBack">← 回素材清單</button></div>';$('impBack').onclick=()=>setImp(false);return;}
+  const cnt=t=>its.filter(x=>x.type===t).length,chosen=its.filter((x,i)=>x.type!=='blank'&&IC[i]&&IC[i].act).length;
+  let h=`<div class="ib"><div><div class="src">來源：${esc(IMP.source)}</div><b style="font-weight:600">新圖 ${impCount()} 張，已選 ${chosen} 張</b></div><div class="imf">`+
+   [['all','全部',its.length],['same','同名',cnt('same')],['mis','錯位',cnt('mis')],['new','新圖',cnt('new')],['blank','空白',cnt('blank')]].filter(x=>x[0]==='all'||x[2]).map(x=>`<button class="btn sm${impF===x[0]?' act':''}" data-if="${x[0]}">${x[1]} ${x[2]}</button>`).join('')+
+   `<button class="btn sm" id="impBack">← 回素材清單</button></div></div>`;
+  its.forEach((x,i)=>{if(impF!=='all'&&x.type!==impF)return;const c=IC[i]||{},m=byFile(x.match||''),g=byFile(x.guess||'');
+    const nw=`<div class="pv nw"><div class="im">${x.type==='blank'?'':`<img src="${esc(x.img)}" alt="新圖 ${esc(x.label)}" loading="lazy">`}</div>新圖</div>`;
+    const ob=(act,t)=>`<button class="btn sm${c.act===act?' act':''}" data-i="${i}" data-a="${act}">${c.act===act?'✓ ':''}${t}</button>`;
+    h+=`<div class="ic${x.type==='blank'?' blank':''}">`;
+    if(x.type==='same'&&m)h+=`<div class="pv"><div class="im"><img src="art/${esc(m.file)}.png" alt="舊圖 ${esc(m.name)}" loading="lazy"></div>舊圖</div><span class="ar">→</span>`;
+    h+=nw+'<div class="mn">';
+    if(x.type==='same')h+=`<div class="hd"><span class="ty ty-same">同名</span><b style="font-weight:600">${esc(m?m.name:x.label)}</b> <span class="mono">${esc(x.match)}</span></div><div class="op">${ob('replace','取代舊圖')}${ob('both','兩張都留（輪流出題）')}${ob('no','不要')}</div>`;
+    else if(x.type==='mis')h+=`<div class="hd"><span class="ty ty-mis">錯位</span>檔名寫 <span class="mono">${esc(x.label)}</span>，內容看起來是「${esc(g?g.name:x.guessName||'？')}」</div><div class="op">${ob('swap','取代現有素材')}${c.act==='swap'?`<select class="sel" data-i="${i}" data-k="target" aria-label="要取代哪一張">${fileOpts(c.target)}</select>`:''}${ob('add','新增成新素材')}${ob('no','不要')}</div>`;
+    else if(x.type==='new')h+=`<div class="hd"><span class="ty ty-new">新圖</span>總表裡沒有同名或相似的圖 <span class="mono">${esc(x.label)}</span></div><div class="op">${ob('add','新增')}${ob('no','不要')}</div>`;
+    else h+=`<div class="hd"><span class="ty ty-blank">空白</span><span class="mono">${esc(x.label)}</span> 沒有畫出內容，自動略過</div>`;
+    if(c.act==='add')h+=`<div class="op" style="margin-top:6px"><input class="inp" style="width:140px;height:28px" data-i="${i}" data-k="name" placeholder="名稱（必填）" value="${esc(c.name||'')}" aria-label="名稱" aria-describedby="ie${i}"><select class="sel" data-i="${i}" data-k="cat" aria-label="分類">${catOpts(c.cat||'')}</select></div>`;
+    h+=`<div class="imerr" id="ie${i}" aria-live="polite"></div></div></div>`;});
+  h+=`<div class="imft"><button class="btn" id="impNone">全部不要</button><button class="btn pri" id="impOk">⧉ 確認並複製結果</button></div>`;
+  v.innerHTML=h;
+  $('impBack').onclick=()=>setImp(false);
+  v.querySelectorAll('[data-if]').forEach(b=>b.onclick=()=>{impF=b.dataset.if;renderImp();});
+  v.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const i=b.dataset.i,a=b.dataset.a,o=IC[i]||{};
+    if(o.act===a){delete IC[i];}else{o.act=a;if(a==='swap'&&!o.target)o.target=its[i].guess||'';if(a==='add'&&!o.cat)o.cat=CATS[0].name;IC[i]=o;}icSave();renderImp();});
+  v.querySelectorAll('[data-k]').forEach(e=>e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{const o=IC[e.dataset.i]||(IC[e.dataset.i]={});o[e.dataset.k]=e.value;icSave();const er=$('ie'+e.dataset.i);if(er)er.textContent='';}));
+  $('impNone').onclick=()=>{its.forEach((x,i)=>{if(x.type!=='blank')IC[i]={act:'no'};});icSave();renderImp();};
+  $('impOk').onclick=impResult;
+}
+function impResult(){
+  const its=IMP.items;let bad=false;
+  its.forEach((x,i)=>{const c=IC[i],er=$('ie'+i);if(!er||x.type==='blank')return;
+    let m='';if(!c||!c.act)m='請選一個選項';else if(c.act==='swap'&&!c.target)m='請選要取代哪一張';else if(c.act==='add'&&!(c.name||'').trim())m='請輸入名稱';
+    er.textContent=m;if(m)bad=true;});
+  if(bad){toast('還有沒選完的圖，請看紅字');return;}
+  const T={replace:'取代舊圖',both:'兩張都留（輪流出題）',no:'不要',swap:'取代現有素材',add:'新增成新素材'};
+  let t=`【新圖匯入結果】來源：${IMP.source}\n`;let n=1;
+  its.forEach((x,i)=>{if(x.type==='blank')return;const c=IC[i];let d=T[c.act];
+    if(c.act==='replace'||c.act==='both')d+=` → ${x.match}`;if(c.act==='swap'){const a=byFile(c.target);d+=` → ${c.target}（${a?a.name:''}）`;}if(c.act==='add')d+=` → 名稱：${c.name.trim()}｜分類：${c.cat}`;
+    t+=`${n++}. ${x.img}（${ILAB[x.type]}）：${d}\n`;});
+  t+='\n請 Claude 照上面的選擇換進遊戲、更新總表並推上 GitHub。';
+  navigator.clipboard.writeText(t).then(()=>toast('已複製結果，貼給 Claude'),()=>{prompt('請手動複製',t);});
+}
+fetch('imports.json',{cache:'no-store'}).then(r=>r.ok?r.json():{source:'',items:[]}).then(j=>{IMP=j;icLoad();const n=impCount();$('impN').textContent=n||'';$('impN').style.display=n?'':'none';}).catch(()=>{$('impN').style.display='none';});
 fetch('assets.json').then(r=>r.json()).then(j=>{A=j.map(a=>({sub:'',...a}));renderCatSel();renderTree();renderList();renderPend();renderSpec();}).catch(()=>{$('meta').textContent='讀不到 assets.json';});
 }
 </script>

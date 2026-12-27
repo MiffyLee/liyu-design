@@ -1,0 +1,11 @@
+{
+ "source": "Gemini 交付 12月28日（liyu_art_v2_update，56 張裡只有熊貓是新畫的）",
+ "items": [
+  {
+   "img": "deliveries/2026-12-28/panda.png",
+   "label": "panda",
+   "type": "same",
+   "match": "panda"
+  }
+ ]
+}
